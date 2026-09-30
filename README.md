@@ -50,6 +50,7 @@
 - `index.html` — 통합 실행본. 이 파일 하나만 씁니다.
 - `lesson.js` — 수업 슬라이드 원고 (화면은 `links/board-pro.js` 공용)
 - `rubric.json` — 평가 기준 (양식·척도 항목 포함)
+- `figs.js` — 배우기·슬라이드 그림 22장(공용 `links/fig.js` 로 그림 · 2026-09-30). **원본은 여기** — `paper-scale-master`·`dimensioning-master` 에 같은 파일을 통째로 복사해 둔다
 
 합치기 전의 개별 게임 3개(`선의_종류_마스터.html` · `치수_읽기_마스터.html` ·
 `기계요소_약도_마스터.html`)는 통합본으로 넘겨주는 **안내 페이지**로만 남아 있습니다.

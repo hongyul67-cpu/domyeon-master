@@ -50,6 +50,20 @@
     sym: G('lmSymFig'), symUse: G('lmSymUse'), elem: G('lmElemFig')
   };
 
+  /* 배우기 카드와 같은 그림(figs.js · links/fig.js) — 2026-09-30 그림01.
+   (슬라이드에서는 labels:false — 요점 빈칸의 답이 되는 그림 글자를 ? 로 가린다)
+     fig.js 를 못 불렀을 때만 옛 그림(lm*)을 대신 쓴다. */
+  function shared(key, old) {
+    return function () {
+      var F = window.FIG;
+      return (F && F.has && F.has(key)) ? F.svgOf(key, { labels: false }) : (old ? old() : '');
+    };
+  }
+  FIGS.width = shared('line-width', FIGS.width);
+  FIGS.prio = shared('line-priority', FIGS.prio);
+  FIGS.dim = shared('dim-elements', FIGS.dim);
+  FIGS.arrow = shared('dim-arrow');
+
   var LESSON = [
 
     /* ═══ Ⅰ. 도면이라는 약속 ═══ */
@@ -171,7 +185,8 @@
       anso: ['치수선 위 가운데', '치수선 아래 왼쪽', '외형선 위', '보조선 끝'], ansa: 0,
       anse: '치수선과 나란히, <b>위 가운데</b>에 약간 간격을 두고 적는다.' },
 
-    { u: 'Ⅲ. 치수 읽기', t: '화살표에도 규격이 있다',
+    { u: 'Ⅲ. 치수 읽기', t: '화살표에도 규격이 있다', fig: 'arrow',
+      cap: '화살표 3 : 1 · 좁을 때만 점이나 사선',
       pts: ['화살표는 길이와 너비의 비를 <b>{{3 : 1}}</b> 정도로 한다.',
             '길이는 도면 크기에 맞추어 <b>2.5~3mm</b> 정도.',
             '치수선 간격이 좁아 화살표를 넣을 자리가 없을 때만 <b>짧은 사선</b>이나 <b>점</b>으로 대신한다.',

@@ -254,6 +254,9 @@
           padding:12px;margin:12px 0;text-align:center;overflow-x:auto;}
   .figbox svg{max-width:100%;height:auto;}
   .figcap{color:var(--text-dim);font-size:0.8rem;margin-top:6px;}
+  /* 배우기 그림 (links/fig.js · figs.js) — 흰 종이 그림이라 어두운 바탕에서도 그대로 보인다 */
+  .learn-figs{margin:14px 0;}
+  .learn-figs figure.fig figcaption{color:var(--text-dim);}
   .symgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:9px;margin:12px 0;}
   .symgrid .sym{background:var(--panel-light);border:1px solid rgba(234,244,255,0.16);border-radius:10px;padding:10px 8px;text-align:center;}
   .symgrid .sym .big{font-size:1.35rem;font-weight:800;color:var(--accent);}
@@ -843,6 +846,10 @@
 <script src="https://hongyul67-cpu.github.io/links/fx.js"></script>
 <!-- 계급·랭크포인트(제도 시리즈 공용 — 도면읽기·투상도·단면도 RP가 합산됨) -->
 <script src="https://hongyul67-cpu.github.io/links/rank.js" data-tool="제도 마스터" data-pace="class"></script>
+<!-- 그림 — 그리는 도구(fig.js)는 links 의 공용 파일, 그림 모음(figs.js)은 이 저장소 것.
+     배우기 원고보다 먼저 불러야 한다. lesson.js · lesson-form.js 도 같은 그림을 쓴다. -->
+<script src="https://hongyul67-cpu.github.io/links/fig.js"></script>
+<script src="figs.js"></script>
 <script>
 /* ================= 진행 저장 (localStorage) ================= */
 const Progress = (function(){
@@ -1074,6 +1081,14 @@ function fxWrong(el){ if(window.FX){ FX.shake(el); FX.flash(); } }
 function fxBanner(o){ if(window.FX) FX.banner(o); }
 function fxStars(miss){ return window.FX ? FX.starsFor(miss) : 3; }
 
+
+/* ================= 배우기 그림 (figs.js · links/fig.js) =================
+   그림을 누르면 크게 보인다. fig.js 를 못 불러오면(오프라인) 그림 없이 글만 나온다. */
+function figH(keys){
+  if(!window.FIG || !window.FIGS) return '';
+  const g = keys.length===1 ? FIG.figure(keys[0]) : FIG.gallery(keys);  /* 한 장이면 가운데 */
+  return g ? '<div class="learn-figs">'+g+'</div>' : '';
+}
 
 /* ================= 배우기 카드 덱 (네 부서 공통) =================
    정답을 다 보여 주는 단계다. 맞힐 필요가 없고, 끝까지 넘기면
@@ -2657,15 +2672,15 @@ function dimLine(g,x1,y1,x2,y2,label,color){
 /* ---------------- 배우기 ---------------- */
 const LEARN=[
   {title:"① 왜 규칙(표준)부터 배울까", widget:"ks",
-   body:"도면은 <b>말없이 전달하는 지시서</b>입니다. 그린 사람과 만드는 사람이 서로 다른 규칙을 쓰면 물건이 엉뚱하게 나옵니다. 그래서 나라마다 도면 규칙을 정해 두었고, 우리나라 규칙이 <span class='hl'>한국 산업 표준(KS)</span>입니다.<br><br>KS는 분야별로 <b>A부터 X까지 21개 부문</b>으로 나뉘어 있고, 제도의 기본 규칙은 <span class='hl'>KS A 0005(제도 통칙)</span>에 들어 있습니다. 우리가 배우는 기계 도면은 <span class='hl'>KS B</span>가 기계 부문입니다.<br><br>딱 이것만 기억하면 이 쪽은 끝입니다 — <b>KS = 우리나라 표준, A = 기본, B = 기계, 제도 통칙 = KS A 0005.</b><br><span class='formula'>ISO 국제(전기 제외) · IEC 국제(전기) · KS 한국 · JIS 일본 · DIN 독일 · ANSI 미국</span>"},
+   body:"도면은 <b>말없이 전달하는 지시서</b>입니다. 그린 사람과 만드는 사람이 서로 다른 규칙을 쓰면 물건이 엉뚱하게 나옵니다. 그래서 나라마다 도면 규칙을 정해 두었고, 우리나라 규칙이 <span class='hl'>한국 산업 표준(KS)</span>입니다.<br><br>KS는 분야별로 <b>A부터 X까지 21개 부문</b>으로 나뉘어 있고, 제도의 기본 규칙은 <span class='hl'>KS A 0005(제도 통칙)</span>에 들어 있습니다. 우리가 배우는 기계 도면은 <span class='hl'>KS B</span>가 기계 부문입니다.<br><br>딱 이것만 기억하면 이 쪽은 끝입니다 — <b>KS = 우리나라 표준, A = 기본, B = 기계, 제도 통칙 = KS A 0005.</b><br><span class='formula'>ISO 국제(전기 제외) · IEC 국제(전기) · KS 한국 · JIS 일본 · DIN 독일 · ANSI 미국</span>"+figH(['std-levels'])},
   {title:"② 도면의 크기 — A0을 반으로 접으면 A1", widget:"size",
-   body:"도면 용지는 <span class='hl'>A0 ~ A4</span>를 씁니다. 외울 게 많아 보이지만 규칙은 하나입니다. <b>큰 것을 반으로 접으면 바로 다음 것</b>이 됩니다.<br><br>가장 큰 <b>A0은 841 × 1189</b>, 넓이가 약 <b>1m²</b>입니다. 짧은 변 : 긴 변 = <span class='hl'>1 : √2</span> 라서 반으로 접어도 모양 비율이 그대로 유지됩니다. 큰 도면을 접어서 보관할 때는 <b>A4 크기로 접는 것이 원칙</b>입니다.<br><br>아래에서 <b>✂ 반으로 접기</b>를 눌러 A0 → A1 → A2 → A3 → A4 로 직접 접어 보세요."},
+   body:"도면 용지는 <span class='hl'>A0 ~ A4</span>를 씁니다. 외울 게 많아 보이지만 규칙은 하나입니다. <b>큰 것을 반으로 접으면 바로 다음 것</b>이 됩니다.<br><br>가장 큰 <b>A0은 841 × 1189</b>, 넓이가 약 <b>1m²</b>입니다. 짧은 변 : 긴 변 = <span class='hl'>1 : √2</span> 라서 반으로 접어도 모양 비율이 그대로 유지됩니다. 큰 도면을 접어서 보관할 때는 <b>A4 크기로 접는 것이 원칙</b>입니다.<br><br>아래에서 <b>✂ 반으로 접기</b>를 눌러 A0 → A1 → A2 → A3 → A4 로 직접 접어 보세요."+figH(['paper-nest'])},
   {title:"③ 도면의 양식 — 5가지 요소", widget:"form",
-   body:"도면은 그림만 있는 게 아닙니다. 관리하려고 <b>정해진 자리에 정해진 것</b>을 그려 넣습니다. 아래 단추로 하나씩 켜 보세요.<br><br><b>윤곽선 · 표제란 · 중심 마크 · 구역 표시 · 재단 마크</b> 다섯 가지이고, 시험에 제일 많이 나오는 건 <span class='hl'>왼쪽 윤곽 20mm(철하는 여백) / 나머지 10mm</span>와 <span class='hl'>표제란은 오른쪽 아래</span>입니다."},
+   body:"도면은 그림만 있는 게 아닙니다. 관리하려고 <b>정해진 자리에 정해진 것</b>을 그려 넣습니다. 아래 단추로 하나씩 켜 보세요.<br><br><b>윤곽선 · 표제란 · 중심 마크 · 구역 표시 · 재단 마크</b> 다섯 가지이고, 시험에 제일 많이 나오는 건 <span class='hl'>왼쪽 윤곽 20mm(철하는 여백) / 나머지 10mm</span>와 <span class='hl'>표제란은 오른쪽 아래</span>입니다."+figH(['sheet-form'])},
   {title:"④ 표제란 — 도면의 이름표", widget:"title",
    body:"표제란은 도면을 <b>관리</b>하기 위한 칸입니다. 자리는 <span class='hl'>제도 영역의 오른쪽 아래</span>로 고정이고, <b>도면을 읽는 방향이 곧 표제란을 읽는 방향</b>입니다.<br><br>아래 단추로 칸을 하나씩 눌러 무엇을 적는 자리인지 확인해 보세요. 시험에 잘 나오는 것은 <span class='hl'>척도와 투상법이 표제란에 들어간다</span>는 점, 그리고 <span class='hl'>재료의 인장강도 같은 성질은 표제란에 적지 않는다</span>는 점입니다."},
   {title:"⑤ 척도 — 그림만 커지고, 치수는 실제 치수", widget:"scale",
-   body:"척도(scale)는 <b>실물에 대한 도면 그림의 비율</b>입니다. <span class='hl'>척도 A : B</span> 에서 <b>A는 도면에서의 크기, B는 실제 크기</b>입니다.<br><br>· <b>축척</b> 1:2, 1:5 … 실물보다 작게<br>· <b>현척</b> 1:1 … 실물과 같게<br>· <b>배척</b> 2:1, 5:1 … 실물보다 크게<br><br>여기서 <b>제일 많이 틀리는 것</b> — 척도를 바꿔도 <span class='hl'>도면에 적는 치수 숫자는 언제나 실제 치수</span>입니다. 1:2로 그렸다고 60을 30이라 적지 않습니다. 척도는 <b>표제란</b>에 적고, 비례가 아니면 <span class='hl'>NS</span>(Not to Scale)라고 적거나 치수 밑에 밑줄을 긋습니다.<br><br>아래에서 척도를 바꿔 보세요. 회색이 실물, 주황이 도면 그림입니다."}
+   body:"척도(scale)는 <b>실물에 대한 도면 그림의 비율</b>입니다. <span class='hl'>척도 A : B</span> 에서 <b>A는 도면에서의 크기, B는 실제 크기</b>입니다.<br><br>· <b>축척</b> 1:2, 1:5 … 실물보다 작게<br>· <b>현척</b> 1:1 … 실물과 같게<br>· <b>배척</b> 2:1, 5:1 … 실물보다 크게<br><br>여기서 <b>제일 많이 틀리는 것</b> — 척도를 바꿔도 <span class='hl'>도면에 적는 치수 숫자는 언제나 실제 치수</span>입니다. 1:2로 그렸다고 60을 30이라 적지 않습니다. 척도는 <b>표제란</b>에 적고, 비례가 아니면 <span class='hl'>NS</span>(Not to Scale)라고 적거나 치수 밑에 밑줄을 긋습니다.<br><br>아래에서 척도를 바꿔 보세요. 회색이 실물, 주황이 도면 그림입니다."+figH(['scale-3'])}
 ];
 
 /* --- 쪽 ① KS 카드 --- */
@@ -3298,148 +3313,9 @@ return {goStart:goStart, goLearn:goLearn, goQuiz:goQuiz, getExamQuestions:getExa
    ================================================================ */
 const LearnExtra = (function(){
 
-/* ---------- 선 그림(SVG) ---------- */
-function lineFig(rows){
-  const h = 26*rows.length + 14;
-  let y = 22, out = '';
-  rows.forEach(function(r){
-    out += '<text x="4" y="'+(y+4)+'" fill="#9fc1e0" font-size="12" font-weight="700">'+r.nm+'</text>'+
-           '<line x1="112" y1="'+y+'" x2="326" y2="'+y+'" stroke="'+(r.color||'#eaf4ff')+'" '+
-           'stroke-width="'+r.w+'"'+(r.dash?' stroke-dasharray="'+r.dash+'"':'')+' stroke-linecap="round"/>';
-    y += 26;
-  });
-  return '<svg width="330" height="'+h+'" viewBox="0 0 330 '+h+'">'+out+'</svg>';
-}
-/* 굵기 비율 1 : 2 : 4 */
-function figWidth(){
-  return lineFig([
-    {nm:'가는 선 0.25', w:1},
-    {nm:'굵은 선 0.5',  w:2},
-    {nm:'아주 굵은 선 1', w:4}
-  ]);
-}
-function figKinds(){
-  return lineFig([
-    {nm:'외형선',        w:2.6},
-    {nm:'숨은선(은선)',  w:1.2, dash:'8 5'},
-    {nm:'중심선',        w:1.2, dash:'18 4 3 4'},
-    {nm:'치수선',        w:1.2, color:'#ffb454'},
-    {nm:'절단선',        w:2.6, dash:'18 4 3 4'},
-    {nm:'가상선',        w:1.2, dash:'18 4 3 4 3 4'}
-  ]);
-}
-/* 겹칠 때 우선순위 — 같은 자리에 두 선이 오면 위쪽 것이 이긴다 */
-function figPriority(){
-  /* 좁은 화면(폰)에서도 넘치지 않게 3개씩 두 줄로 놓는다 */
-  const items=['① 외형선','② 숨은선','③ 절단선','④ 중심선','⑤ 무게중심선','⑥ 치수 보조선'];
-  const W=104, GAP=14, COLS=3;
-  let out='';
-  items.forEach(function(t,i){
-    const cx=(i%COLS)*(W+GAP), cy=Math.floor(i/COLS)*46;
-    out += '<rect x="'+cx+'" y="'+(cy+8)+'" width="'+W+'" height="30" rx="8" fill="none" stroke="'+(i===0?'#5fd86f':'#9fc1e0')+'" stroke-width="'+(i===0?2:1)+'"/>'+
-           '<text x="'+(cx+W/2)+'" y="'+(cy+27)+'" fill="'+(i===0?'#5fd86f':'#eaf4ff')+'" font-size="12" font-weight="700" text-anchor="middle">'+t+'</text>';
-    if(i%COLS<COLS-1) out += '<text x="'+(cx+W+GAP/2)+'" y="'+(cy+28)+'" fill="#9fc1e0" font-size="14" text-anchor="middle">›</text>';
-  });
-  const w=COLS*W+(COLS-1)*GAP;
-  out += '<path d="M'+(w-6)+' 42 q10 8 -'+(w-14)+' 8" fill="none" stroke="#9fc1e0" stroke-width="1" stroke-dasharray="3 3"/>';
-  return '<svg width="'+w+'" height="102" viewBox="0 0 '+w+' 102">'+out+'</svg>';
-}
-/* 겹침 예 — 숨은선과 중심선이 같은 자리에 오면 숨은선을 그린다 */
-function figOverlap(){
-  return '<svg width="330" height="120" viewBox="0 0 330 120">'+
-    '<rect x="40" y="20" width="120" height="70" fill="none" stroke="#eaf4ff" stroke-width="2.4"/>'+
-    '<line x1="40" y1="55" x2="160" y2="55" stroke="#eaf4ff" stroke-width="1.2" stroke-dasharray="8 5"/>'+
-    '<text x="100" y="108" fill="#5fd86f" font-size="11" text-anchor="middle" font-weight="700">숨은선을 그린다 ⭕</text>'+
-    '<rect x="190" y="20" width="120" height="70" fill="none" stroke="#eaf4ff" stroke-width="2.4"/>'+
-    '<line x1="190" y1="55" x2="310" y2="55" stroke="#eaf4ff" stroke-width="1.2" stroke-dasharray="18 4 3 4"/>'+
-    '<text x="250" y="108" fill="#ff6b6b" font-size="11" text-anchor="middle" font-weight="700">중심선을 그리면 ❌</text>'+
-    '</svg>';
-}
-
-/* ---------- 치수 그림(SVG) — 옛 치수기입 마스터에서 옮겨 옴 ---------- */
-const PC='var(--draw)', DC='var(--dim)';
-function figElements(){
-  return '<svg width="340" height="165" viewBox="0 0 340 165">'+
-    '<rect x="60" y="30" width="150" height="60" fill="none" stroke="'+PC+'" stroke-width="2.2"/>'+
-    '<line x1="60" y1="92" x2="60" y2="130" stroke="'+DC+'" stroke-width="1.4"/>'+
-    '<line x1="210" y1="92" x2="210" y2="130" stroke="'+DC+'" stroke-width="1.4"/>'+
-    '<line x1="60" y1="122" x2="210" y2="122" stroke="'+DC+'" stroke-width="1.4"/>'+
-    '<path d="M60 122 L70 118.5 L70 125.5 Z" fill="'+DC+'"/>'+
-    '<path d="M210 122 L200 118.5 L200 125.5 Z" fill="'+DC+'"/>'+
-    '<text x="128" y="117" fill="'+DC+'" font-size="14" font-weight="700">150</text>'+
-    '<text x="222" y="126" fill="#9fc1e0" font-size="11">① 치수선</text>'+
-    '<text x="222" y="108" fill="#9fc1e0" font-size="11">② 치수 보조선</text>'+
-    '<text x="222" y="144" fill="#9fc1e0" font-size="11">③ 화살표</text>'+
-    '<text x="100" y="146" fill="#9fc1e0" font-size="11">④ 치수 숫자</text>'+
-    '<line x1="218" y1="122" x2="212" y2="122" stroke="#9fc1e0" stroke-width="1"/>'+
-    '<line x1="218" y1="104" x2="212" y2="98" stroke="#9fc1e0" stroke-width="1"/>'+
-    '</svg>';
-}
-function figArrowLeader(){
-  return '<svg width="340" height="185" viewBox="0 0 340 185">'+
-    '<text x="8" y="16" fill="#9fc1e0" font-size="11">화살표 — 길이 : 너비 = 3 : 1</text>'+
-    '<line x1="14" y1="46" x2="150" y2="46" stroke="'+DC+'" stroke-width="1.4"/>'+
-    '<path d="M14 46 L44 38.5 L44 53.5 Z" fill="'+DC+'"/>'+
-    '<line x1="14" y1="30" x2="14" y2="62" stroke="#9fc1e0" stroke-width="1"/>'+
-    '<line x1="44" y1="30" x2="44" y2="62" stroke="#9fc1e0" stroke-width="1"/>'+
-    '<text x="18" y="28" fill="#9fc1e0" font-size="10">길이 2.5~3mm</text>'+
-    '<text x="170" y="16" fill="#9fc1e0" font-size="11">자리가 좁으면 사선(45°)이나 점</text>'+
-    '<line x1="176" y1="46" x2="316" y2="46" stroke="'+DC+'" stroke-width="1.4"/>'+
-    '<line x1="200" y1="38" x2="212" y2="54" stroke="'+DC+'" stroke-width="1.8"/>'+
-    '<line x1="256" y1="38" x2="268" y2="54" stroke="'+DC+'" stroke-width="1.8"/>'+
-    '<circle cx="300" cy="46" r="3" fill="'+DC+'"/>'+
-    '<text x="8" y="92" fill="#9fc1e0" font-size="11">지시선 — 수평선과 60°</text>'+
-    '<rect x="30" y="112" width="120" height="50" fill="none" stroke="'+PC+'" stroke-width="2.2"/>'+
-    '<line x1="70" y1="140" x2="106" y2="119" stroke="'+DC+'" stroke-width="1.3"/>'+
-    '<line x1="106" y1="119" x2="164" y2="119" stroke="'+DC+'" stroke-width="1.3"/>'+
-    '<circle cx="70" cy="140" r="3.4" fill="'+DC+'"/>'+
-    '<text x="168" y="123" fill="'+DC+'" font-size="13" font-weight="700">t3</text>'+
-    '<text x="30" y="178" fill="#9fc1e0" font-size="10">도형 안에서 끌어내면 화살표 대신 흑점</text>'+
-    '<text x="112" y="136" fill="#9fc1e0" font-size="10">60°</text>'+
-    '</svg>';
-}
-function figSpacing(){
-  return '<svg width="330" height="160" viewBox="0 0 330 160">'+
-    '<rect x="50" y="20" width="140" height="50" fill="none" stroke="'+PC+'" stroke-width="2.2"/>'+
-    '<line x1="50" y1="72" x2="50" y2="140" stroke="'+DC+'" stroke-width="1.2"/>'+
-    '<line x1="190" y1="72" x2="190" y2="140" stroke="'+DC+'" stroke-width="1.2"/>'+
-    '<line x1="120" y1="72" x2="120" y2="112" stroke="'+DC+'" stroke-width="1.2"/>'+
-    '<line x1="50" y1="95" x2="120" y2="95" stroke="'+DC+'" stroke-width="1.4"/>'+
-    '<path d="M50 95 L59 92 L59 98 Z" fill="'+DC+'"/><path d="M120 95 L111 92 L111 98 Z" fill="'+DC+'"/>'+
-    '<text x="76" y="90" fill="'+DC+'" font-size="13" font-weight="700">70</text>'+
-    '<line x1="50" y1="130" x2="190" y2="130" stroke="'+DC+'" stroke-width="1.4"/>'+
-    '<path d="M50 130 L59 127 L59 133 Z" fill="'+DC+'"/><path d="M190 130 L181 127 L181 133 Z" fill="'+DC+'"/>'+
-    '<text x="110" y="125" fill="'+DC+'" font-size="13" font-weight="700">140</text>'+
-    '<text x="200" y="99" fill="#9fc1e0" font-size="10.5">작은 치수를 안쪽에</text>'+
-    '<text x="200" y="134" fill="#9fc1e0" font-size="10.5">큰 치수를 바깥쪽에</text>'+
-    '</svg>';
-}
-function figSymbolUse(){
-  return '<svg width="330" height="120" viewBox="0 0 330 120">'+
-    '<circle cx="60" cy="60" r="32" fill="none" stroke="'+PC+'" stroke-width="2.2"/>'+
-    '<line x1="38" y1="38" x2="82" y2="82" stroke="'+DC+'" stroke-width="1.3"/>'+
-    '<text x="86" y="86" fill="'+DC+'" font-size="14" font-weight="700">φ64</text>'+
-    '<path d="M170 92 A40 40 0 0 1 210 52" fill="none" stroke="'+PC+'" stroke-width="2.2"/>'+
-    '<line x1="210" y1="52" x2="240" y2="30" stroke="'+DC+'" stroke-width="1.3"/>'+
-    '<text x="243" y="30" fill="'+DC+'" font-size="14" font-weight="700">R40</text>'+
-    '<text x="150" y="112" fill="#9fc1e0" font-size="10.5">지름은 φ, 반지름은 R</text>'+
-    '</svg>';
-}
-function figDuplicate(){
-  return '<svg width="330" height="150" viewBox="0 0 330 150">'+
-    '<rect x="55" y="25" width="150" height="55" fill="none" stroke="'+PC+'" stroke-width="2.2"/>'+
-    '<line x1="55" y1="82" x2="55" y2="120" stroke="'+DC+'" stroke-width="1.2"/>'+
-    '<line x1="130" y1="82" x2="130" y2="120" stroke="'+DC+'" stroke-width="1.2"/>'+
-    '<line x1="205" y1="82" x2="205" y2="140" stroke="'+DC+'" stroke-width="1.2"/>'+
-    '<line x1="55" y1="100" x2="130" y2="100" stroke="'+DC+'" stroke-width="1.4"/>'+
-    '<text x="82" y="96" fill="'+DC+'" font-size="13" font-weight="700">75</text>'+
-    '<line x1="130" y1="100" x2="205" y2="100" stroke="'+DC+'" stroke-width="1.4"/>'+
-    '<text x="157" y="96" fill="'+DC+'" font-size="13" font-weight="700">75</text>'+
-    '<line x1="55" y1="132" x2="205" y2="132" stroke="#ff6b6b" stroke-width="1.6"/>'+
-    '<text x="120" y="128" fill="#ff6b6b" font-size="13" font-weight="700">150</text>'+
-    '<text x="215" y="136" fill="#ff6b6b" font-size="11">← 중복!</text>'+
-    '</svg>';
-}
+/* ---------- 그림 ----------
+   배우기 그림은 figs.js 에 있다(links/fig.js 로 그림 · 2026-09-30 그림01).
+   예전에 여기 있던 작은 SVG 함수(figWidth · figKinds · figElements …)는 그쪽으로 새로 그려 옮겼다. */
 
 /* ---------- 치수 보조기호 ---------- */
 const SYMBOLS = [
@@ -3459,17 +3335,17 @@ const LINE_PAGES = [
   {title:'① 선은 굵기와 모양으로 말한다',
    body:'도면에는 색이 없습니다. 그래서 선 하나하나가 <b>굵기</b>와 <b>모양</b>으로 서로 다른 뜻을 전합니다.<br><br>'+
         '굵기는 세 가지뿐이고, 비율은 <span class="hl">가는 선 : 굵은 선 : 아주 굵은 선 = 1 : 2 : 4</span> 입니다. 용지가 크면 전부 굵게, 작으면 전부 가늘게 — <b>비율은 그대로</b> 두고 크기만 맞춥니다.'+
-        '<div class="figbox">'+figWidth()+'<div class="figcap">예) 0.25 · 0.5 · 1 mm — 1 : 2 : 4</div></div>'+
+        figH(['line-width'])+
         '<div class="note">시험에 그대로 나옵니다 — <b>1 : 2 : 4</b>. 그리고 굵기가 가장 굵은 선은 <b>외형선</b>입니다.</div>'},
   {title:'② 여섯 가지 선 한눈에',
    body:'이 도구에서 다루는 선은 여섯 가지입니다. 모양을 눈에 익혀 두세요.'+
-        '<div class="figbox">'+figKinds()+'<div class="figcap">외형선 · 숨은선 · 중심선 · 치수선 · 절단선 · 가상선</div></div>'+
+        figH(['line-kinds','line-in-drawing'])+
         '<div class="kv">'+
         '<b>외형선</b><span>눈에 <b>보이는</b> 모양. <b>굵은 실선</b> — 도면에서 가장 진하다</span>'+
         '<b>숨은선(은선)</b><span>눈에 <b>안 보이는</b> 부분. <b>가는 파선</b>(점선)</span>'+
         '<b>중심선</b><span>구멍·원의 중심. <b>가는 1점 쇄선</b> (긴 — 짧은 반복)</span>'+
         '<b>치수선·치수보조선</b><span>치수를 재는 선. <b>가는 실선</b></span>'+
-        '<b>절단선</b><span>단면으로 자른 자리. <b>굵은 1점 쇄선</b> + A-A 같은 글자</span>'+
+        '<b>절단선</b><span>단면으로 자른 자리. <b>1점 쇄선</b>의 <b>끝과 꺾이는 곳을 굵게</b> + A-A 같은 글자</span>'+
         '<b>가상선</b><span>움직인 위치·이웃 부품. <b>가는 2점 쇄선</b> (긴 — 짧은 — 짧은)</span>'+
         '</div>'},
   {title:'③ 1점 쇄선과 2점 쇄선을 가르는 법',
@@ -3477,20 +3353,21 @@ const LINE_PAGES = [
         '· <span class="hl">1점 쇄선</span> — 긴 · <b>짧은 하나</b> · 긴 … → <b>중심선</b>(가늘게) · <b>절단선</b>(굵게)<br>'+
         '· <span class="hl">2점 쇄선</span> — 긴 · <b>짧은 둘</b> · 긴 … → <b>가상선</b>·무게중심선<br><br>'+
         '중심선과 절단선은 <b>모양이 같고 굵기만 다릅니다.</b> 가늘면 중심선, 굵으면 절단선입니다. (실제 도면에서는 절단선의 <b>끝부분과 꺾이는 곳만</b> 굵게 그리기도 합니다.)'+
+        figH(['chain-compare'])+
         '<div class="note">중심선은 도형 밖으로 <b>조금 나오게</b> 그립니다. 원의 중심에서는 두 중심선이 <b>짧은 선끼리 교차</b>하도록 그립니다.</div>'},
   {title:'④ 두 선이 겹치면 누가 이길까 — 우선순위',
    body:'같은 자리에 두 종류의 선이 겹칠 때는 <b>더 중요한 선 하나만</b> 그립니다. 순서는 정해져 있습니다.'+
-        '<div class="figbox" style="text-align:left">'+figPriority()+'<div class="figcap">왼쪽이 이깁니다 — 외형선이 가장 셉니다</div></div>'+
-        '<div class="figbox">'+figOverlap()+'</div>'+
+        figH(['line-priority','line-overlap'])+
         '<div class="note">외워 두는 문장 — <b>“보이는 것 → 안 보이는 것 → 자른 자리 → 중심 → 무게중심 → 치수 보조”</b>.</div>'},
   {title:'⑤ 선을 그을 때 자주 하는 실수',
    body:'<div class="kv">'+
-        '<b>숨은선 시작점</b><span>외형선에서 시작할 때는 <b>붙여서</b>, 외형선과 이어지지 않을 때는 <b>띄워서</b> 그린다</span>'+
+        '<b>숨은선 접속</b><span>외형선에서 <b>끝나면 붙이고</b>, 외형선을 <b>이어 가거나 가로지르면 띄운다</b> (아래 그림)</span>'+
         '<b>중심선 길이</b><span>도형 밖으로 <b>조금(2~3mm)</b> 나오게. 너무 길게 빼지 않는다</span>'+
         '<b>굵기 섞임</b><span>한 도면 안에서 같은 종류의 선은 <b>같은 굵기</b>로 통일한다</span>'+
         '<b>치수선을 외형선으로</b><span>외형선·중심선을 <b>치수선으로 쓰지 않는다</b></span>'+
         '<b>파선 간격</b><span>파선의 선과 사이 간격을 일정하게. 들쭉날쭉하면 다른 선처럼 보인다</span>'+
         '</div>'+
+        figH(['hidden-join'])+
         '<div class="bad-note">특히 <b>숨은선과 중심선을 뒤바꿔 그리는 것</b>이 가장 흔한 실수입니다. 파선(짧은 선이 규칙적으로 반복)인지, 1점 쇄선(긴 — 짧은 반복)인지 먼저 확인하세요.</div>'},
   {title:'⑥ 정리 — 이것만 기억하면 됩니다',
    body:'<div class="kv">'+
@@ -3498,16 +3375,17 @@ const LINE_PAGES = [
         '<b>가장 굵은 선</b><span><b>외형선</b> — 보이는 모양</span>'+
         '<b>파선</b><span><b>숨은선</b> — 안 보이는 부분</span>'+
         '<b>가는 1점 쇄선</b><span><b>중심선</b></span>'+
-        '<b>굵은 1점 쇄선</b><span><b>절단선</b></span>'+
+        '<b>1점 쇄선 (끝만 굵게)</b><span><b>절단선</b></span>'+
         '<b>2점 쇄선</b><span><b>가상선</b>·무게중심선</span>'+
         '<b>우선순위</b><span>외형선 › 숨은선 › 절단선 › 중심선 › 무게중심선 › 치수보조선</span>'+
         '</div>'+
+        figH(['line-kinds','line-priority'])+
         '<div class="note">이제 문제로 확인해 봅시다. 틀려도 괜찮아요 — 배우기는 언제든 다시 볼 수 있습니다.</div>'}
 ];
 
 const DIM_PAGES = [
   {title:'① 치수 기입의 4가지 요소',
-   body:'<div class="figbox">'+figElements()+'<div class="figcap">치수선 · 치수 보조선 · 화살표 · 치수 숫자</div></div>'+
+   body:figH(['dim-elements'])+
         '<div class="kv">'+
         '<b>① 치수선</b><span>가는 실선. 치수를 재는 방향으로 긋고 양 끝에 화살표를 붙임</span>'+
         '<b>② 치수 보조선</b><span>가는 실선. 외형선에서 끌어내며 <b>치수선을 2~3mm 넘게</b> 그림</span>'+
@@ -3516,7 +3394,7 @@ const DIM_PAGES = [
         '</div>'+
         '<div class="note">도면의 <b>길이</b> 치수 단위는 <b>mm</b>이며, 단위 기호는 <b>붙이지 않습니다</b>. 각도는 <b>도(°) · 분(′) · 초(″)</b>로 적습니다.</div>'},
   {title:'② 화살표와 지시선 — 크기와 각도가 정해져 있다',
-   body:'<div class="figbox">'+figArrowLeader()+'<div class="figcap">화살표 3 : 1 · 지시선 60°</div></div>'+
+   body:figH(['dim-arrow','dim-leader'])+
         '<ul>'+
         '<li><b>화살표</b>는 길이 : 너비 = <b>3 : 1</b>, 길이는 도면 크기에 따라 <b>2.5~3mm</b> 정도로 그린다</li>'+
         '<li>치수선 간격이 좁아 화살표를 넣을 자리가 없을 때만 <b>짧은 사선(45°)</b>이나 <b>점</b>으로 대신한다</li>'+
@@ -3525,7 +3403,7 @@ const DIM_PAGES = [
         '</ul>'+
         '<div class="note">한 도면 안에서 화살표의 모양과 크기는 모두 같게 그립니다.</div>'},
   {title:'③ 치수선 긋는 규칙',
-   body:'<div class="figbox">'+figSpacing()+'<div class="figcap">작은 치수는 안쪽, 큰 치수는 바깥쪽</div></div>'+
+   body:figH(['dim-spacing'])+
         '<ul>'+
         '<li>치수선은 외형선에서 <b>10mm 정도 띄워서</b> 긋는다</li>'+
         '<li>치수선끼리는 <b>같은 간격</b>으로 나란히 긋는다</li>'+
@@ -3538,6 +3416,7 @@ const DIM_PAGES = [
         '<li><b>수직 방향</b> 치수: 도면의 <b>오른쪽</b>에서 읽을 수 있도록 기입</li>'+
         '<li>경사 방향도 위 두 원칙에 준해 기입한다</li>'+
         '</ul>'+
+        figH(['dim-text-dir'])+
         '<div class="note">치수 숫자는 치수선과 <b>겹치지 않게</b> 하고, 다른 선이 치수 숫자를 지나가지 않도록 합니다.</div>'},
   {title:'⑤ 치수 보조기호 한눈에',
    body:'<p>치수 숫자 <b>앞에</b> 붙여서 그 치수가 무엇을 뜻하는지 나타냅니다.</p>'+
@@ -3545,9 +3424,10 @@ const DIM_PAGES = [
         SYMBOLS.map(function(s){
           return '<div class="sym"><div class="big">'+s.s+'</div><div class="nm">'+s.nm+'</div><div class="dt">'+s.ex+'</div></div>';
         }).join('')+
-        '</div>'},
+        '</div>'+
+        figH(['dim-symbols-part'])},
   {title:'⑥ φ와 R을 구분하기',
-   body:'<div class="figbox">'+figSymbolUse()+'<div class="figcap">완전한 원은 지름 φ, 원호는 반지름 R</div></div>'+
+   body:figH(['phi-vs-r'])+
         '<div class="kv">'+
         '<b>φ (지름)</b><span>완전한 <b>원</b>일 때. 치수선이 원을 가로지름</span>'+
         '<b>R (반지름)</b><span><b>원호</b>(둥근 모서리 등)일 때. 중심에서 호까지 그음</span>'+
@@ -3562,7 +3442,8 @@ const DIM_PAGES = [
         '<b>같은 치수 반복</b><span><b>4-φ10</b> 처럼 ‘개수-기호치수’로 표시</span>'+
         '<b>깊이</b><span>구멍·홈을 파 내려간 깊이. ↧ 기호로 적기도 한다</span>'+
         '</div>'+
-        '<div class="note"><b>4-φ10</b> = 지름 10mm 구멍이 <b>4개</b> 라는 뜻입니다. 같은 구멍이 여러 개면 하나에만 치수를 적고 개수를 앞에 붙입니다.</div>'},
+        '<div class="note"><b>4-φ10</b> = 지름 10mm 구멍이 <b>4개</b> 라는 뜻입니다. 같은 구멍이 여러 개면 하나에만 치수를 적고 개수를 앞에 붙입니다. 지금 교과서는 <b>4×φ10</b> 으로 적습니다.</div>'+
+        figH(['dim-marks'])},
   {title:'⑧ 치수 기입의 기본 원칙',
    body:'<ul>'+
         '<li>치수는 되도록 <b>주투상도(정면도)에 집중</b>해서 기입한다</li>'+
@@ -3571,9 +3452,10 @@ const DIM_PAGES = [
         '<li>필요한 치수는 <b>빠짐없이</b>, 그러나 <b>중복은 피한다</b></li>'+
         '<li>관련되는 치수는 <b>한곳에 모아서</b> 기입한다</li>'+
         '</ul>'+
-        '<div class="note">이 다섯 줄이 시험에 가장 많이 나오는 부분입니다. 특히 <b>“계산하지 않고 알 수 있게”</b>와 <b>“중복 금지”</b>.</div>'},
+        '<div class="note">이 다섯 줄이 시험에 가장 많이 나오는 부분입니다. 특히 <b>“계산하지 않고 알 수 있게”</b>와 <b>“중복 금지”</b>.</div>'+
+        figH(['dim-main-view'])},
   {title:'⑨ 자주 하는 실수 ① 중복 기입',
-   body:'<div class="figbox">'+figDuplicate()+'<div class="figcap">75 + 75 를 적고 다시 150을 적으면 중복</div></div>'+
+   body:figH(['dim-dup'])+
         '<div class="bad-note">부분 치수를 모두 적었다면 전체 치수는 <b>참고 치수 (150)</b>로 하거나 생략합니다. 중복 기입은 수정할 때 값이 어긋나는 사고를 부릅니다.</div>'},
   {title:'⑩ 자주 하는 실수 ② 그 밖의 것들',
    body:'<div class="kv">'+
@@ -3583,6 +3465,7 @@ const DIM_PAGES = [
         '<b>은선에 기입</b><span>숨은선(은선)에 치수를 기입하는 것은 <b>피한다</b></span>'+
         '<b>중심선에 기입</b><span>중심선·외형선을 치수선으로 <b>사용하지 않는다</b></span>'+
         '</div>'+
+        figH(['dim-mistakes'])+
         '<div class="note">이제 도크로 가서 직접 읽어 봅시다. 배우기는 언제든 다시 볼 수 있어요.</div>'}
 ];
 
