@@ -28,7 +28,7 @@ form.onsubmit = event => {
     }
   }
   const answers = [...form.querySelectorAll('textarea')].map(el => el.labels[0].textContent.trim()+' · '+el.value.trim());
-  const content = {type:'practice-answer-v1',tool:form.dataset.tool,task:form.dataset.task,
+  const content = {type:form.dataset.answerType,tool:form.dataset.tool,task:form.dataset.task,
     cls:read('cls'),num:read('num'),name:read('student'),answers};
   const signature = JSON.stringify(content);
   if (signature !== previous) { id = crypto.randomUUID(); previous = signature; }
