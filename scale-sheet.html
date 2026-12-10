@@ -1,28 +1,152 @@
 <!doctype html>
-<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>척도·치수 기록지 | 기초 제도 마스터</title>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>척도와 가공 치수 | 기초 제도 3~4차시</title>
 <style>
-*{box-sizing:border-box}body{max-width:185mm;margin:1rem auto;padding:0 1rem;color:#18252b;background:white;font:1rem/1.55 system-ui,sans-serif}
-nav{display:flex;gap:1rem;align-items:center}button,a{color:#124e67;font:inherit}button{padding:.45em .8em;cursor:pointer}
-h1{margin:.7em 0 .2em}h2{font-size:1.15em;margin:1.25em 0 .25em}p{margin:.4em 0}.id{text-align:right}
-table{width:100%;border-collapse:collapse}td,th{border:1px solid #627480;padding:.45em;text-align:center}th{background:#ecf3f5}
-.write{border-bottom:1px solid #7f8e96;height:2em}.sample{width:30mm;height:20mm;border:1px solid black;background:white}.calibration{border:solid black;border-width:0 1px 1px;height:2mm;width:50mm}
-@page{size:A4 portrait;margin:16mm} @media print{body{max-width:none;padding:0;margin:0;font-size:11pt}nav{display:none}h1{margin-top:0}.write{height:11mm}td{height:13mm}}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}
+body{margin:0 auto;max-width:840px;padding:1rem;color:#1c3340;background:#f4f7f8;font:1rem/1.55 system-ui,sans-serif}
+nav,.buttons,.identity,.lesson-nav{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+nav{justify-content:space-between}
+a{color:#145268}button,input,select,textarea{font:inherit}
+button{padding:.45em .8em;color:#124e67;background:white;border:1px solid #69939d;border-radius:6px;cursor:pointer}
+button.primary{background:#175d69;color:white;border-color:#175d69;font-weight:bold}
+button:disabled{opacity:.48;cursor:default}
+h1{font-size:clamp(1.6rem,4vw,2.1rem);margin:1rem 0 .2rem}
+h2{font-size:1.25rem;margin:0 0 .5rem}h3{font-size:1.08rem;margin:1.1rem 0 .3rem}p{margin:.4rem 0}
+.panel{background:white;border:1px solid #c9d8dc;border-radius:12px;padding:clamp(.85rem,3vw,1.4rem);margin:1rem 0}
+.lesson-nav a{display:inline-block;padding:.2em .55em}
+.slide{min-height:10rem;background:#eef5f5;border-left:4px solid #3f7983;padding:1rem;margin:.5rem 0}
+.slide h3{margin:0 0 .5rem;font-size:1.3em}.slide p{font-size:1.05rem}
+.bars{margin:.7rem 0;color:#244756;line-height:1.7}.bar{display:block;height:.65rem;background:#367d87}
+.bar.short{width:32%}.bar.long{width:64%;background:#647683}
+table{width:100%;border-collapse:collapse;table-layout:fixed;background:white;margin:.6rem 0}
+td,th{border:1px solid #84999e;padding:.4rem;text-align:center}
+th{background:#e7eff1}th:first-child{width:20%}
+input,select,textarea{border:1px solid #779198;border-radius:.3rem;background:white;color:#132e3b;padding:.4rem;max-width:100%}
+td input{width:100%;text-align:center}
+.identity label{flex:1;min-width:4.5rem}.identity input{width:100%}label.block{display:block;margin:.5rem 0 .2rem}
+textarea{width:100%;min-height:4rem}fieldset{border:0;padding:0;margin:0;min-width:0}
+.calibration{border:solid black;border-width:0 1px 1px;height:2mm;width:50mm}.sample{width:30mm;height:20mm;border:1px solid black;background:white;margin:.65rem 0}
+.paper{display:none}.line{border-bottom:1px solid #777;min-height:1.4em}
+[hidden]{display:none!important}
+@page{size:A4 portrait;margin:14mm}
+@media print{
+ body{max-width:none;margin:0;padding:0;background:#fff;font-size:10pt;line-height:1.4;color:#000}
+ .screen,nav,button,input,textarea,select,footer{display:none!important}
+ .paper{display:block;white-space:pre-wrap;overflow-wrap:anywhere}td .paper{min-height:1.3em}
+ .panel{border:none;margin:0;padding:0}
+ h1{font-size:17pt;margin:0 0 2mm}h2{font-size:13pt;margin:2mm 0}h3{font-size:11pt;margin:4mm 0 1mm}
+ td,th{padding:2mm}.sample{margin:2mm 0}.line{min-height:8mm}table,.sample,.calibration{break-inside:avoid}
+}
 </style>
-<nav><a href="index.html">기초 제도 마스터</a><button type="button" onclick="window.print()">기록지 인쇄</button></nav>
+</head>
+<body>
+<nav><a href="index.html">기초 제도 마스터</a><a href="https://hongyul67-cpu.github.io/cheolgyoan-master/grade-practical.html">교사용 파일 채점</a></nav>
 <main>
-<h1>도면 속 길이와 가공할 길이</h1><p class="id">반 ______ 번호 ______ 이름 ______________</p>
-<p>양식·척도 배우기에 나온 가로 60 mm, 세로 40 mm 부품을 사용합니다. 설계자는 같은 부품을 다른 척도로 그리고, 가공자는 기입된 치수로 가공합니다.</p>
-<h2>1. 같은 부품을 다른 척도로 그리기</h2>
-<p>가로변을 기준으로 각 칸을 예상해 적으세요. 화면의 ‘양식·척도 배우기’ 마지막 쪽에서 척도를 바꿔 확인하세요.</p>
-<table><thead><tr><th>척도</th><th>도면에 그을 길이 (mm)</th><th>치수선에 적을 숫자</th></tr></thead><tbody>
-<tr><th>1 : 2</th><td></td><td></td></tr><tr><th>1 : 1</th><td></td><td></td></tr><tr><th>2 : 1</th><td></td><td></td></tr></tbody></table>
-<h2>2. 자로 검산하기</h2>
-<p>인쇄 배율을 100%로 설정하세요. 아래 기준선이 50 mm인지 확인한 다음, 척도 1 : 2로 그린 사각형의 가로변을 재어 1번의 예상과 비교하세요.</p>
+<header><h1>도면 속 길이와 가공할 길이</h1>
+<p>기초 제도 3~4차시 · 같은 부품을 다른 척도로 그리고, 짝의 작업 지시를 검토합니다.</p>
+<p class="lesson-nav screen"><a href="#slides">설명 슬라이드</a><a href="#worksheet">인쇄 학습지</a><a href="#assignment">파일 과제 작성</a></p></header>
+<section class="panel screen" id="slides">
+<h2>수업 슬라이드</h2>
+<div id="deck" aria-live="polite">
+<section class="slide"><h3>3차시 · 척도 읽기</h3><p>척도는 도면에 그린 길이와 부품의 실제 길이의 비입니다. 1 : 2에서 왼쪽 수는 그림, 오른쪽 수는 실제 부품에 해당합니다.</p><div class="bars">도면 <span class="bar short"></span>같은 단위로 비교한 실물 <span class="bar long"></span></div><p>부품이 그대로라면 척도를 바꿀 때 어떤 길이가 달라질까요?</p></section>
+<section class="slide" hidden><h3>3차시 · 길이와 치수 숫자</h3><p>가로 80 mm인 받침판을 1 : 2로 그리면 가로변 길이는 80 × ½ = 40 mm입니다. 치수선에는 실제 길이인 <b>80</b>을 적습니다.</p><p>같은 받침판을 2 : 1로 그리면 그림 속 가로변은 160 mm입니다. 가공할 부품의 길이는 그대로입니다.</p></section>
+<section class="slide" hidden><h3>4차시 · 자로 재기 전에 확인할 것</h3><p>기록지를 A4에 실제 크기(100%)로 인쇄합니다. 자의 0 눈금을 기준선의 왼쪽 끝에 두고 오른쪽 끝까지 잽니다.</p><p>50 mm가 나오면 사각형 가로를 잽니다. 다르면 읽은 값을 기록하고 인쇄 설정을 확인합니다. 화면만 쓸 때는 척도로 계산한 값으로 비교합니다.</p></section>
+<section class="slide" hidden><h3>4차시 · 가공 작업자에게 설명하기</h3><p>작업 지시에는 어느 변을 몇 mm로 가공할지 씁니다. 이어서 도면에서 잰 길이와 치수선의 숫자가 각각 무엇을 뜻하는지 설명합니다.</p><p><a href="#assignment">60 × 40 mm 부품의 작업 지시 작성하기</a></p></section>
+</div>
+<div class="buttons"><button type="button" id="prev" disabled>이전</button><output id="page">1 / 4</output><button type="button" id="next">다음</button></div>
+</section>
+<article id="worksheet" class="panel"><h2>척도·치수 기록지</h2>
+<p>가로 60 mm, 세로 40 mm인 직사각형 부품입니다. 세 척도 모두 <b>가로변</b>을 기준으로 기록하세요.</p>
+<p class="screen"><button type="button" id="print">기록지 인쇄</button> 빈 학습지가 필요하면 작성 전에 인쇄하세요.</p>
+<form id="assignment">
+<div class="identity screen"><label>반<input name="cls" required maxlength="16" autocomplete="off"></label><label>번호<input name="num" required maxlength="10" inputmode="numeric" autocomplete="off"></label><label>이름<input name="student" required maxlength="30" autocomplete="off"></label></div>
+<p class="paper" id="paperIdentity">반 ______　번호 ______　이름 ______________</p>
+<h3>1. 세 척도의 그림 길이와 치수 숫자 예상하기</h3>
+<table><thead><tr><th scope="col">척도</th><th scope="col">도면에 그을 길이 (mm)</th><th scope="col">치수선에 적을 숫자</th></tr></thead><tbody id="rows"></tbody></table>
+<h3>2. 1 : 2 도면의 가로변 검산하기</h3>
+<p>종이에서는 인쇄 배율 100%에서 아래 기준선 50 mm를 먼저 확인하세요.</p>
 <div class="calibration" aria-label="인쇄 배율 확인용 50 mm 기준선"></div><p>기준선 50 mm</p>
-<div class="sample" aria-label="가로 60 mm, 세로 40 mm 부품의 축척 도면"></div>
-<p>자로 잰 가로 길이 __________ mm　 예상과 비교 __________________________</p>
-<h2>3. 짝의 작업 지시 검토하기</h2>
-<p>짝이 “척도 1 : 2 도면에서 잰 가로 길이만큼 부품을 자르자”고 합니다. 작업자에게 가공할 길이와 그 이유를 한 문장으로 전하세요.</p>
-<div class="write"></div><div class="write"></div>
-</main></html>
+<div class="sample" aria-label="실제 60 × 40 mm 부품의 1 대 2 도면"></div>
+<label class="block screen" for="method">검산 방법</label>
+<select name="method" id="method" required class="screen"><option value="">선택하세요</option><option value="paper">종이에서 기준선과 가로변 측정</option><option value="calc">화면에서 척도 계산으로 검산</option></select>
+<div id="measured" hidden class="screen"><label for="reference" class="block">종이 기준선에서 잰 길이 (mm)</label><input id="reference" name="reference" type="number" min="0.01" step="any"></div>
+<label for="value" class="block screen" id="valueLabel">검산한 가로변 길이 (mm)</label><input type="number" id="value" name="value" min="0.01" step="any" required class="screen">
+<label for="compare" class="block screen">처음 예상과 비교해 어떤 점이 같거나 달랐나요?</label><textarea id="compare" name="compare" required maxlength="400" class="screen"></textarea>
+<p id="paperCheck" class="paper line"></p>
+<h3>3. 짝의 작업 지시 검토하기</h3>
+<p>짝이 “1 : 2 도면에서 잰 가로 길이만큼 부품을 자르자”고 합니다. 작업자에게 가공할 가로 길이를 알려 주고, 그 이유를 설명하세요.</p>
+<label class="block screen" for="cut">가공할 가로 길이 (mm)</label><input name="cut" id="cut" type="number" min="0.01" step="any" required class="screen">
+<label class="block screen" for="reason">그 길이를 지시한 근거</label><textarea id="reason" name="reason" required maxlength="600" class="screen"></textarea>
+<p class="line paper" id="paperOrder"></p>
+<p class="screen"><button class="primary" type="submit">학생 답안 파일 받기</button></p>
+<p class="screen" id="status" role="status">작성한 JSON 답안 파일을 내려받아 선생님이 안내한 곳에 제출하세요.</p>
+</form></article></main>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const slides = Array.from(document.querySelectorAll('.slide'));
+let position = 0;
+function turn(by){
+  position = Math.min(slides.length - 1, Math.max(0, position + by));
+  slides.forEach((slide,i) => { slide.hidden = i !== position; });
+  get('prev').disabled = position === 0;
+  get('next').disabled = position === slides.length - 1;
+  get('page').textContent = (position+1)+' / '+slides.length;
+}
+get('prev').onclick=()=>turn(-1);
+get('next').onclick=()=>turn(1);
+const form=get('assignment');
+const scales=['1 : 2','1 : 1','2 : 1'];
+scales.forEach((scale,i)=>{
+  const row=get('rows').insertRow();
+  const name=document.createElement('th');
+  name.scope='row';name.textContent=scale;row.append(name);
+  for(const key of ['draw','dimension']){
+    const cell=row.insertCell(),field=document.createElement('input'),paper=document.createElement('span');
+    field.type='number';field.min='0.01';field.step='any';field.required=true;field.name=key+i;
+    field.setAttribute('aria-label',scale+' '+(key==='draw'?'그림 길이':'기입 치수'));
+    paper.className='paper';cell.append(field,paper);
+  }
+});
+const val=key=>form.elements.namedItem(key).value.trim();
+function methodChanged(){
+  const onPaper=val('method')==='paper';
+  get('measured').hidden=!onPaper; get('reference').disabled=!onPaper;get('reference').required=onPaper;
+  get('valueLabel').textContent=onPaper?'종이 사각형에서 잰 가로 길이 (mm)':'척도로 계산한 가로 길이 (mm)';
+}
+get('method').addEventListener('change',methodChanged);methodChanged();
+function printAnswers(){
+  get('paperIdentity').textContent='반 '+(val('cls')||'______')+'　번호 '+(val('num')||'______')+'　이름 '+(val('student')||'______________');
+  for(const field of get('rows').querySelectorAll('input')) field.nextElementSibling.textContent=field.value;
+  const paper=val('method')!=='calc', opt=val('method')==='paper'?'종이 실측':val('method')==='calc'?'척도 계산':'실측 / 계산';
+  get('paperCheck').textContent=opt+(paper?'　기준선 '+(val('reference')||'_____')+' mm':'')+'　가로변 '+(val('value')||'_____')+' mm\n예상과 비교　'+val('compare');
+  get('paperOrder').textContent='가공할 가로 길이 '+(val('cut')||'_____')+' mm\n근거　'+val('reason');
+}
+get('print').onclick=()=>{printAnswers();window.print()};
+window.addEventListener('beforeprint',printAnswers);
+let lastContent='',lastId='';
+form.addEventListener('input',event=>{if(event.target.setCustomValidity)event.target.setCustomValidity('');get('status').textContent='작성한 JSON 답안 파일을 내려받아 선생님께 제출하세요.'});
+form.addEventListener('submit',event=>{
+  event.preventDefault();
+  for(const key of ['cls','num','student','compare','reason']){
+    if(!val(key)){const field=form.elements.namedItem(key);field.setCustomValidity('내용을 입력하세요.');field.reportValidity();return;}
+  }
+  const answers=scales.map((scale,i)=>'척도 '+scale+' · 도면 가로 '+val('draw'+i)+' mm · 치수선에 적은 숫자 '+val('dimension'+i));
+  answers.push(val('method')==='paper'?'종이 실측 · 기준선 '+val('reference')+' mm · 사각형 가로 '+val('value')+' mm':'척도 계산 · 사각형 가로 '+val('value')+' mm');
+  answers.push('예상과 검산 비교 · '+val('compare'),'작업 지시 · 가로 '+val('cut')+' mm로 가공 · 근거 '+val('reason'));
+  const payload={type:'practice-answer-v1',tool:'scale',cls:val('cls'),num:val('num'),name:val('student'),task:'기초 제도 3~4차시 · 척도와 가공 치수',answers};
+  const content=JSON.stringify(payload);
+  if(content!==lastContent){lastId=crypto.randomUUID();lastContent=content}
+  payload.id=lastId;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');link.href=url;
+  link.download=('척도와가공치수_'+payload.cls+'_'+payload.num+'_'+payload.name).replace(/[<>:"/\\|?*]/g,'_')+'.json';
+  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  get('status').textContent='다운로드한 답안 파일을 선생님께 전달하세요.';
+});
+</script></body>
+</html>
