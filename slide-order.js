@@ -97,6 +97,19 @@
     badge.textContent = section.reference ? '참고' : String(index + 1).padStart(2,'0');
     h.append(badge,document.createTextNode(section.title));
     const list = document.createElement('ol');
+    list.id = 'unit-lessons-' + index;
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'unit-toggle';
+    toggle.textContent = section.lessons.length + '장';
+    toggle.setAttribute('aria-label', section.title + ' 장 목록');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-controls', list.id);
+    toggle.addEventListener('click', () => {
+      const opened = box.classList.toggle('expanded');
+      toggle.setAttribute('aria-expanded', String(opened));
+    });
+    h.append(toggle);
     section.lessons.forEach(([id, label], position) => {
       const item = document.createElement('li');
       const a = document.createElement('a');
