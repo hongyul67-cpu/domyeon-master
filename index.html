@@ -324,7 +324,7 @@
 
     <div class="panel" style="border-color:var(--accent)">
       <div class="section-title">📽️ 선생님용 — 수업 시간에 화면에 띄우기</div>
-      <a class="dept-card" href="slide-order.html" style="display:block;border-color:var(--accent);color:inherit;text-decoration:none">
+      <a id="drafting-order-home" class="dept-card" href="slide-order.html" style="display:block;border-color:var(--accent);color:inherit;text-decoration:none">
         <div class="dept-num">선생님용</div>
         <div class="dept-head"><span class="dept-emoji">📽️</span><span class="dept-title">수업 슬라이드 열기</span></div>
         <div class="dept-status">제도의 뜻 → 기호와 선 → 투상도 → 단면도 → 표제란. 전체 <span id="ls-count">54</span>장을 한 화면에서 골라 설명하거나 같은 장의 활동지를 엽니다.</div>
@@ -868,6 +868,13 @@
 </div>
 
 <!-- 결과 수집 위젯(교사가 ?rc= 링크로 자기 구글시트 연결) -->
+<script src="../links/worksheet-submit.js"></script>
+<script>
+if (window.WorksheetSubmit) {
+  const orderHome = document.getElementById('drafting-order-home');
+  orderHome.href = window.WorksheetSubmit.carry(orderHome.href);
+}
+</script>
 <script src="https://hongyul67-cpu.github.io/links/collector.js?v=20260828" data-tool="도면읽기 마스터"></script>
 <!-- 연출 레이어(파티클·펀치·흔들림·클리어 배너·소리토글) -->
 <script src="https://hongyul67-cpu.github.io/links/fx.js"></script>
@@ -3950,7 +3957,9 @@ function openBoard(lessonTopic, assessmentOnly){
   if (fromOrder && !document.getElementById('drafting-order-back')) {
     const back = document.createElement('a');
     back.id = 'drafting-order-back'; back.textContent = '수업 목차';
-    back.href = 'slide-order.html' + (new URLSearchParams(location.search).has('bp-sheet') ? '?mode=sheet' : '');
+    const orderURL = new URL('slide-order.html',location.href);
+    if (new URLSearchParams(location.search).has('bp-sheet')) orderURL.searchParams.set('mode','sheet');
+    back.href = window.WorksheetSubmit?.carry(orderURL) || orderURL.href;
     back.style.cssText = 'color:#fff;background:#274959;padding:5px 9px;border-radius:4px;font:600 14px/1.4 sans-serif;text-decoration:none;white-space:nowrap';
     document.getElementById('bp-bar').prepend(back);
   }

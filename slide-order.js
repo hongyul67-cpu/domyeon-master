@@ -1,5 +1,7 @@
 /* 한 화면 목차와 전자칠판의 전체 재생은 같은 장 ID 순서를 사용한다. */
 (() => {
+  const carry = url => window.WorksheetSubmit?.carry(url) || String(url);
+  for (const anchor of document.querySelectorAll('header a[href]')) anchor.href=carry(anchor.href);
   const sections = [
     {title:"제도란 무엇인가", column:0, lessons:[
       ["intro", "그림이 필요한 이유"],
@@ -133,7 +135,7 @@
       const url = new URL('index.html',location.href);
       url.searchParams.set(mode === 'sheet' ? 'bp-sheet' : 'bp-slide',a.dataset.id);
       url.searchParams.set('from','order');
-      a.href = url.href;
+      a.href = carry(url);
     }
   }
   const mode = new URLSearchParams(location.search).get('mode') === 'sheet' ? 'sheet' : 'slides';
