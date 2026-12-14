@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기초제도 수업 순서 · 도면읽기</title>
+<style>
+:root{font-family:"Malgun Gothic","맑은 고딕",Arial,sans-serif;color:#1a303b;background:#f5f7f8;font-synthesis:none;--rule:#d5e0e3;--ink:#163e4e;--accent:#006d76}
+*{box-sizing:border-box}body{margin:0}main{max-width:1510px;margin:auto;padding:clamp(14px,2.2vw,35px)}a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #b04d09;outline-offset:2px}header{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:2px solid var(--ink);padding-bottom:12px}.back{font-size:.79rem;color:#52646f;text-decoration:none}.back:hover{text-decoration:underline}h1{font-size:clamp(1.65rem,2.45vw,2.5rem);line-height:1.13;letter-spacing:-.07em;margin:6px 0 0}header p{margin:6px 0 0;color:#465e69;font-size:.88rem}.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.actions a,.switch button{font:inherit;cursor:pointer;text-decoration:none;border:1px solid #aac0c5;border-radius:5px;background:white;padding:8px 12px;color:#1a414b;font-weight:650;font-size:.86rem}.actions .primary{background:#164f5e;color:#fff;border-color:#164f5e}.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:11px 0}.key{font-size:.82rem;color:#3d5962}.key b{color:#153d49}.switch{display:flex;gap:3px}.switch button{padding:5px 11px}.switch button[aria-pressed=true]{background:#d4edeb;border-color:#367c79;color:#164440}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}.grid>div{display:grid;gap:8px}section{border:1px solid var(--rule);border-radius:7px;background:white;overflow:hidden}h2{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:clamp(.95rem,1.18vw,1.12rem);letter-spacing:-.045em;margin:0;background:#e7f1f1;padding:6px 10px}.sequence{font-size:.74rem;font-weight:700;color:#257178;font-variant-numeric:tabular-nums;min-width:19px}.reference h2{background:#f3ebdd;color:#604b25}.reference .sequence{color:#79591f}ol{padding:3px 8px 5px;margin:0;list-style:none}li+li{border-top:1px solid #ecf0f1}li a{display:flex;gap:7px;align-items:baseline;padding:3px 3px;text-decoration:none;font-size:clamp(.84rem,1.03vw,.98rem);line-height:1.35;letter-spacing:-.036em}li a:hover{background:#eaf4f3;color:#00646d;text-decoration:underline}.number{min-width:1.55em;font-size:.78em;font-weight:650;color:#5e7580;font-variant-numeric:tabular-nums}.reference .number{color:#7c6844}footer{margin-top:10px;color:#4b626c;font-size:.8rem}
+@media(min-width:1000px) and (max-height:850px){main{padding:12px 21px}.grid{gap:9px}.grid>div{gap:6px}header{padding-bottom:8px}.bar{margin:7px 0}h2{padding:5px 9px}li a{padding:2px 3px}footer{margin-top:6px}}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{align-items:flex-start;flex-wrap:wrap}}
+@media(max-width:570px){main{padding:15px 12px}.grid{grid-template-columns:1fr}.bar{flex-wrap:wrap;margin:10px 0}li a{padding:7px 4px;font-size:.96rem}header p{font-size:.87rem}.actions a{padding:6px 10px}}
+@page{size:A4 landscape;margin:8mm}@media print{html,body{background:white}main{max-width:none;padding:0}header{padding:0 0 4mm}h1{font-size:18pt}.back,.actions,.switch,footer{display:none}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:3mm}.bar{margin:2.5mm 0}.grid>div{gap:2mm}h2{font-size:10pt;padding:1mm 2mm}li a{font-size:8.5pt;padding:.45mm 0}section{break-inside:avoid}.key{font-size:9pt}}
+</style>
+</head>
+<body>
+<main>
+<header><div><a class="back" href="index.html">← 도면읽기 홈</a><h1>기초제도 수업 순서</h1><p>설명할 장을 고르세요. 슬라이드에서 같은 도면의 활동지와 보충 자료를 열 수 있습니다.</p></div><div class="actions"><a class="primary" href="index.html?bp-slide=intro&amp;from=order">첫 장부터 수업</a><a href="index.html?board=menu&amp;from=order">단원 메뉴·형성평가</a></div></header>
+<div class="bar"><div class="key"><b>수업 44장</b> · 참고 10장</div><div class="switch" role="group" aria-label="열 자료"><button type="button" data-mode="slides" aria-pressed="true">설명 슬라이드</button><button type="button" data-mode="sheet" aria-pressed="false">학생 활동지 · PC / A4</button></div></div>
+<div class="grid" id="order-list"></div>
+<footer>규격과 용지는 용지 크기를 고르거나 도면 양식을 작성할 때 찾아보세요.</footer>
+<noscript>장 목록을 열려면 브라우저의 자바스크립트를 켜 주세요.</noscript>
+</main>
+<script src="slide-materials.js"></script><script src="slide-order.js"></script>
+</body></html>

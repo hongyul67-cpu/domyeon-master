@@ -324,11 +324,11 @@
 
     <div class="panel" style="border-color:var(--accent)">
       <div class="section-title">📽️ 선생님용 — 수업 시간에 화면에 띄우기</div>
-      <div class="dept-card" onclick="openBoard()" style="border-color:var(--accent)">
+      <a class="dept-card" href="slide-order.html" style="display:block;border-color:var(--accent);color:inherit;text-decoration:none">
         <div class="dept-num">선생님용</div>
         <div class="dept-head"><span class="dept-emoji">📽️</span><span class="dept-title">수업 슬라이드 열기</span></div>
-        <div class="dept-status">도면 양식·척도 · 선의 종류 · 치수 읽기 · 기계요소를 큰 글씨 슬라이드 <span id="ls-count">?</span>장으로 · 그림 설명 → 같이 복습하자 · 짝 실습 후 단원 형성평가 · 화면에 바로 판서</div>
-      </div>
+        <div class="dept-status">제도의 뜻 → 기호와 선 → 투상도 → 단면도 → 표제란. 전체 <span id="ls-count">54</span>장을 한 화면에서 골라 설명하거나 같은 장의 활동지를 엽니다.</div>
+      </a>
     </div>
 
     <div class="panel">
@@ -3911,7 +3911,7 @@ function openBoard(lessonTopic, assessmentOnly){
   if(!window.BoardPro || !(window.LESSON||[]).length){
     alert('수업자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'); return;
   }
-  const ALL = window.LESSON, LF = window.LESSFIG || {};
+  const ALL = window.DraftingOrder.arrange(window.LESSON), LF = window.LESSFIG || {};
   const units = [];
   ALL.forEach(s=>{ if(units.indexOf(s.u)<0) units.push(s.u); });
   const menu = units.map(u=>{
@@ -3919,9 +3919,23 @@ function openBoard(lessonTopic, assessmentOnly){
     return { icon:'📐', title:u, desc:'슬라이드 '+list.length+'장 · '+list[0].t,
              run:{ kind:'lesson', deck:list } };
   });
-  menu.push({ icon:'📚', wide:true, title:'전체 이어서 ('+ALL.length+'장)',
+  const whole = { icon:'📚', wide:true, title:'전체 이어서 ('+ALL.length+'장)',
               desc:'제도의 뜻 → 기호와 선 → 투상도 → 단면도 → 도면 양식에서 시작합니다.',
-              run:{ kind:'lesson', deck:ALL } });
+              run:{ kind:'lesson', deck:ALL } };
+  const fromOrder = new URLSearchParams(location.search).get('from') === 'order';
+  menu.push(whole);
+  if (fromOrder) {
+    const referenceIds = new Set(window.DraftingOrder.sections.filter(section => section.reference)
+      .flatMap(section => section.lessons.map(([id]) => id)));
+    const mainLessons = ALL.filter(slide => !referenceIds.has(slide.materialId));
+    const referenceLessons = ALL.filter(slide => referenceIds.has(slide.materialId));
+    menu.unshift(
+      {icon:'📐',title:'수업 순서 ('+mainLessons.length+'장)',desc:'제도의 뜻부터 도면 판독 종합까지',
+       run:{kind:'lesson',deck:mainLessons}},
+      {icon:'📄',title:'참고 · 규격과 용지 ('+referenceLessons.length+'장)',desc:'용지 선택과 도면 양식 작성 때 찾아보기',
+       run:{kind:'lesson',deck:referenceLessons}}
+    );
+  }
   menu.push({ icon:'⬜', wide:true, title:'빈 칠판',
               desc:'슬라이드 없이 판서만. 도면을 직접 그려 설명할 때.',
               run:{ kind:'blank' } });
@@ -3933,6 +3947,13 @@ function openBoard(lessonTopic, assessmentOnly){
     menu: menu,
     fig: s => (s.fig && LF[s.fig]) ? LF[s.fig]() : ''
   });
+  if (fromOrder && !document.getElementById('drafting-order-back')) {
+    const back = document.createElement('a');
+    back.id = 'drafting-order-back'; back.textContent = '수업 목차';
+    back.href = 'slide-order.html' + (new URLSearchParams(location.search).has('bp-sheet') ? '?mode=sheet' : '');
+    back.style.cssText = 'color:#fff;background:#274959;padding:5px 9px;border-radius:4px;font:600 14px/1.4 sans-serif;text-decoration:none;white-space:nowrap';
+    document.getElementById('bp-bar').prepend(back);
+  }
   if(assessmentOnly && linkedDeck.length){
     const title = linkedDeck[0].u+' · 형성평가';
     const button = Array.from(document.querySelectorAll('#bp-grid .bp-card')).find(b=>b.querySelector('.tt').textContent===title);
@@ -3951,7 +3972,7 @@ renderHub();
 <!-- 옛 「도면 양식·척도 마스터」의 슬라이드 22장 — 덱 앞쪽에 붙는다 -->
 <script src="intro-plates.js"></script><script src="lesson-form.js"></script>
 <script src="basic-drawings.js"></script><script src="basic-lessons.js"></script><script src="basic-board.js"></script>
-<script src="slide-materials.js"></script>
+<script src="slide-materials.js"></script><script src="slide-order.js"></script>
 <script>
 document.write('<script src="'+(location.protocol==='file:'?'../links/board-pro.js':'https://hongyul67-cpu.github.io/links/board-pro.js')+'"><\/script>');
 </script>
@@ -3963,6 +3984,7 @@ document.write('<script src="'+(location.protocol==='file:'?'../links/board-pro.
     const topic = exam || params.get('lesson');
     if(params.has('bp-sheet') || params.has('bp-slide')) openBoard();
     else if(topic && window.LESSON.some(s=>s.activity===topic)) openBoard(topic, Boolean(exam));
+    else if(params.get('board') === 'menu') openBoard();
   }catch(e){} })();
 </script>
 

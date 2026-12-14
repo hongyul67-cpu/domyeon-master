@@ -86,6 +86,7 @@
     ['recap','오늘 배운 것','compare handoff'],
     ['reading-order','도면을 읽을 때의 순서','order handoff']
   ];
+  window.DraftingSlideTitles = Object.fromEntries(rows.map(([id,title]) => [id,title]));
   const byTitle = new Map(rows.map(([id, title, keys]) => [title, {id, keys}]));
   for (const slide of window.LESSON || []) {
     const row = byTitle.get(slide.t);
