@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 176" role="img" aria-label="비스듬히 본 판. 윗면의 왼쪽에 둥근 구멍 하나가 있다.">
+<rect width="320" height="176" fill="#faf8f0"/>
+<g stroke="#173e42" stroke-width="3.3" stroke-linejoin="round">
+<path d="M38 76 104 36 279 68 213 110Z" fill="#e0e8df"/>
+<path d="M38 76 213 110 213 137 38 103Z" fill="#afc6bd"/>
+<path d="M213 110 279 68 279 95 213 137Z" fill="#809f99"/>
+<ellipse cx="112" cy="73" rx="18" ry="8.5" transform="rotate(10 112 73)" fill="#537371"/>
+</g></svg>

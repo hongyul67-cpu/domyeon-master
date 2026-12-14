@@ -1,0 +1,28 @@
+:root{--ink:#193738;--teal:#11635a;--rule:#a9c1b9;--sand:#f8f5ec}
+.guide,.cards{margin:0;background:#edf3f0;color:var(--ink);font:16px/1.55 "Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.guide main,.cards main{max-width:1050px;margin:20px auto;padding:30px 4%;background:white}
+.kicker{font-size:.86rem;font-weight:750;letter-spacing:.06em;color:var(--teal);margin:0}
+.guide h1,.cards h1,.tb h1{line-height:1.2;letter-spacing:-.05em;margin:.3em 0}
+.guide h2{margin:1.2em 0 .35em;color:var(--teal);font-size:1.3rem}.guide h2 span{font-size:.9em}
+.guide .lead,.tb .lead{font-size:1.12em;margin:.6em 0 1em}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.55em;margin:.6em 0 1em}
+.actions a,.actions button,.tb .actions a{display:inline-block;font:inherit;font-weight:700;text-decoration:none;color:var(--teal);background:white;border:1px solid var(--rule);padding:.5em .85em;border-radius:5px;cursor:pointer}
+.tb .actions a:first-child{color:white;background:var(--teal)}
+.guide a,.cards a{color:var(--teal)}.prep,.guide footer{padding:.75em 1em;background:#edf5ef;border-left:4px solid var(--teal)}
+.guide table{width:100%;border-collapse:collapse;font-size:.97em}.guide th,.guide td{padding:.6em .7em;text-align:left;vertical-align:top;border-bottom:1px solid var(--rule)}
+.guide thead{background:#e8f1ed}.guide th:first-child{width:15%}.guide td{width:42.5%}.guide footer{margin-top:1em}
+.cards .cut{border-top:1px dashed #677b72;text-align:center;padding:10px}.cut img{width:min(100%,360px);vertical-align:middle}
+.tb main{max-width:1100px}.tb header,.tb #slides{border-color:var(--rule)}
+.tb #slides{padding:clamp(14px,2.5vw,30px)}.tb #slides>h2{font-size:1em;color:var(--teal);margin:.1em 0}
+.tb #slides article{padding:0;margin:.6rem 0 1rem;background:white}.tb article h3{font-size:clamp(1.4rem,3vw,2.3rem);margin:.3rem 0 .65rem;letter-spacing:-.045em}
+.tb .drawing{background:var(--sand);padding:clamp(10px,2vw,22px);border:1px solid #d5d8c9;border-radius:8px;display:grid;gap:12px;align-items:center}
+.tb .drawing img{display:block;width:100%;background:white}.tb .overview{grid-template-columns:1fr 1.25fr}
+.tb .pair{grid-template-columns:1fr 1fr}.tb .stock{grid-template-columns:repeat(3,1fr)}
+.tb .order{padding:.65em .9em;border-left:5px solid var(--teal);background:#e9f3ee;font-size:clamp(1.08rem,2vw,1.45rem);font-weight:700;margin:.5em 0}
+.tb .cue{font-size:clamp(1rem,1.8vw,1.28rem);margin:.8em 0}.tb .cue b{color:var(--teal)}
+.tb #slides nav{justify-content:center}.tb #slides nav button{padding:.55em 1em}
+.tb :is(.wk-sheets,.wk-links,.wk-demo,.lref){display:none!important}.tb main>details{padding:1rem;border:1px solid var(--rule);background:white}.tb summary{cursor:pointer;font-weight:700;color:var(--teal)}
+.tb #slides small{display:block;font-weight:700;color:var(--teal)}
+@media(max-width:650px){.tb .overview,.tb .pair,.tb .stock{grid-template-columns:1fr}.tb .drawing img{max-width:360px;margin:auto}.guide main,.cards main{margin:0;padding:14px}.guide table{font-size:.9em}.guide td,.guide th{padding:.35em}.guide th:first-child{width:19%}}
+@page{size:A4 portrait;margin:12mm}
+@media print{.guide,.cards{background:white;font:10pt/1.4 "Malgun Gothic",sans-serif}.guide main,.cards main{padding:0;margin:0;max-width:none}.actions{display:none!important}.guide h1,.cards h1{font-size:19pt}.guide h2{margin:3mm 0 1mm;font-size:13pt}.guide .lead{margin:1mm 0 3mm}.guide table{font-size:9.7pt}.guide th,.guide td{padding:1.5mm}.guide tr,.cut{break-inside:avoid}.guide a{color:inherit;text-decoration:none}.guide footer{margin:2mm 0 0}.cards .cut{padding:2mm 0}.cut img{width:auto;height:68mm}.cards header p{margin:1mm 0}.tb main>details{display:block!important;border:0;padding:0}.tb main>details>summary,.tb main>details>#assignment,.tb main>details>#practice{display:none!important}}

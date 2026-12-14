@@ -1,0 +1,10 @@
+#paper,.paper-mode #course{display:none}.paper-mode #paper{display:block}
+nav a[aria-current=page]{font-weight:700;text-decoration-thickness:3px}
+.steps,.sheet-row{display:flex;gap:.55rem;flex-wrap:wrap;margin:1em 0}.steps button{background:#f3f7f4;color:#234d43;font-size:.9em}
+button[aria-pressed=true]{outline:3px solid #b57722;outline-offset:2px}.steps button[aria-pressed=true]{background:#d5e7dc}button:disabled[aria-pressed=true]{opacity:1}
+#example{margin:1.4em auto}#example svg{max-width:410px;max-height:275px}#source svg{max-width:250px;max-height:160px}
+#choices button{align-self:stretch;display:flex;flex-direction:column;justify-content:center;align-items:center}#choices svg{max-height:155px}
+#order{padding:.65em .9em;background:#f6f1e4;border-left:4px solid #926c37}#reply,#result{font-weight:700}#done{padding:.7em;background:#e7f2e9}
+.legend{width:100%;border-collapse:collapse;font-size:.9em}.legend th,.legend td{text-align:left;padding:.35em;border-bottom:1px solid #bfd1c8}.legend td svg{width:clamp(50px,8vw,88px);display:block}.legend th:first-child{min-width:4em}
+.sheet-row{align-items:center;justify-content:space-around}.sheet-row figure{flex:1 1 100px}.sheet-row svg{max-height:140px}.writing{height:1.7em;border-bottom:1px solid #789}
+@media print{#course,.paper-mode #course{display:none!important}#paper{display:block!important}#paper section{break-inside:avoid}#paper .sheet-row{display:flex;flex-wrap:nowrap;margin:2mm 0}#paper .sheet-row figure{min-width:0;margin:0}#paper .sheet-row svg{max-height:31mm}#paper figcaption{font-size:8.5pt}#paper .writing{height:5mm}#paper h2{margin-top:4mm}}

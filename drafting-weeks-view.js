@@ -26,10 +26,13 @@
   document.head.append(css);
 
   /* 주가 시작하는 장 머리글에 「N주 · 」 */
+  const calendar=Number(new URLSearchParams(location.search).get('w'));
+  const movedResource=(m===2 && calendar===6)?4:(m===3 && calendar===7)?6:0;
+  const weekTitle=w=>movedResource?(w===movedResource?calendar+'주 · 자료 '+w:'연결 자료 '+w):w+'주';
   for (const w of weeks) {
     const s = slides[(W.start[w] || 1) - 1]; if (!s) continue;
     const h = s.querySelector('small') || s.querySelector('h3,h4');
-    if (h && !/\d+\s*주/.test(h.textContent)) h.textContent = w + '주 · ' + h.textContent;
+    if (h && !/\d+\s*주/.test(h.textContent)) h.textContent = weekTitle(w) + ' · ' + h.textContent;
   }
 
   const strip = document.createElement('nav'); strip.className = 'wk-links'; strip.setAttribute('aria-label', '이번 주 자료');
@@ -42,9 +45,9 @@
   const groups = {};
   for (const w of weeks) {
     const g = document.createElement('div'); g.className = 'wk-q'; g.id = 'practice-w' + w; groups[w] = g;
-    const h = document.createElement('h3'); h.textContent = w + '주 확인 연습'; g.append(h);
+    const h = document.createElement('h3'); h.textContent = weekTitle(w) + ' 확인 연습'; g.append(h);
     const go = document.createElement('p');
-    go.innerHTML = `<a href="handout/w${pad(w)}.html">${w}주 유인물</a> · <a href="handout/m${m}-plus.html">보충지 ${m}</a>`; g.append(go);
+    go.innerHTML = `<a href="handout/w${pad(w)}.html">${weekTitle(w)} 유인물</a> · <a href="handout/m${m}-plus.html">보충지 ${m}</a>`; g.append(go);
     (W.practice[w] || []).forEach((p, i) => {
       const item = document.createElement('div');
       const q = document.createElement('p'); const qb = document.createElement('b'); qb.textContent = (i + 1) + '. ' + p.q; q.append(qb); item.append(q);
@@ -68,14 +71,14 @@
   if (nav) {
     const pr = document.createElement('a'); pr.href = '#practice'; pr.textContent = '주차 확인 연습'; nav.append(pr);
     const hw = document.createElement('p'); hw.className = 'wk-sheets';
-    hw.innerHTML = '<b>주차 유인물(A4)</b> ' + weeks.map(w => `<a href="handout/w${pad(w)}.html">${w}주</a>`).join(' · ') + ` · <a href="handout/m${m}-plus.html">보충지 ${m}</a> · <a href="handout/sheet-a4.html">제도 용지</a>`;
+    hw.innerHTML = '<b>주차 유인물(A4)</b> ' + weeks.map(w => `<a href="handout/w${pad(w)}.html">${weekTitle(w)}</a>`).join(' · ') + ` · <a href="handout/m${m}-plus.html">보충지 ${m}</a> · <a href="handout/sheet-a4.html">제도 용지</a>`;
     nav.after(hw);
   }
 
   let shown = 0;
   function setWeek(w) {
     if (w === shown) return; shown = w;
-    strip.innerHTML = `<a href="handout/w${pad(w)}.html">${w}주 유인물</a><a href="#practice-w${w}">${w}주 확인 연습</a><a href="handout/m${m}-plus.html">보충지 ${m}</a><a href="#assignment">파일 과제</a><a href="handout/sheet-a4.html">제도 용지</a>`;
+    strip.innerHTML = `<a href="handout/w${pad(w)}.html">${weekTitle(w)} 유인물</a><a href="#practice-w${w}">${weekTitle(w)} 확인 연습</a><a href="handout/m${m}-plus.html">보충지 ${m}</a><a href="#assignment">파일 과제</a><a href="handout/sheet-a4.html">제도 용지</a>`;
     const d = W.demo[w];
     demo.innerHTML = '';
     if (d) {
@@ -94,6 +97,6 @@
     setWeek(w);
   }
   new MutationObserver(sync).observe(box, {attributes: true, subtree: true, attributeFilter: ['hidden']});
-  const qw = parseInt(new URLSearchParams(location.search).get('w'), 10);
+  const qw = movedResource || calendar;
   if (qw >= a && qw <= b) setWeek(qw); else sync();
 })();

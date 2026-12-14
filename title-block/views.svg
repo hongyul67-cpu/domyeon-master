@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 176" role="img" aria-label="같은 판을 위에서 보면 직사각형 안에 원, 앞에서 보면 얇은 직사각형 안에 두 줄의 파선으로 구멍이 나타난다.">
+<rect width="320" height="176" fill="#faf8f0"/>
+<g font-family="Malgun Gothic,sans-serif" font-size="17" fill="#174c47"><text x="14" y="48">위에서</text><text x="14" y="134">앞에서</text></g>
+<g stroke="#173e42" stroke-width="3" fill="white"><rect x="94" y="16" width="196" height="74"/><circle cx="147" cy="53" r="14"/><rect x="94" y="115" width="196" height="31"/></g>
+<path d="M133 115v31m28-31v31" stroke="#173e42" stroke-width="2.2" stroke-dasharray="7 4"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 176" role="img" aria-label="구멍의 중심을 지나 앞에서 본 단면도. 재료를 자른 양쪽 면에는 빗금이 있고, 위아래로 뚫린 구멍에는 빗금이 없다.">
+<defs><pattern id="cut" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#fff"/><path d="M-2 2 2-2M0 9 9 0M7 11 11 7" fill="none" stroke="#466c65" stroke-width="1.2"/></pattern></defs>
+<rect width="320" height="176" fill="#faf8f0"/>
+<g stroke="#173e42" stroke-width="3" fill="url(#cut)"><rect x="35" y="72" width="50" height="40"/><rect x="121" y="72" width="165" height="40"/></g>
+<path d="M85 72h36m-36 40h36" stroke="#173e42" stroke-width="2" fill="none"/>
+<g fill="#174c47" font-family="Malgun Gothic,sans-serif" font-size="17"><text x="60" y="43">뚫린 곳</text><text x="166" y="148">잘린 재료</text></g>
+<path d="M103 48v39m99 43v-23" stroke="#a95520" stroke-width="2.3" fill="none"/><g fill="#a95520"><circle cx="103" cy="87" r="3"/><circle cx="202" cy="107" r="3"/></g></svg>

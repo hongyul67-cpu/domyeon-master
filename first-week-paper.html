@@ -1,0 +1,22 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>고정판을 부탁하고 만들어 보기 · 첫 주 활동지</title><link rel="stylesheet" href="intro-week.css"></head><body><main>
+<header><small>기초 제도　/　Ⅰ. 제도의 개요　/　첫 주 학생 활동지</small><h1>고정판을 부탁하고 만들어 보기</h1><p class="print-only">반 __________　이름 __________________　짝 이름 __________________</p>
+<nav><a href="first-class.html">1차시 컴퓨터 활동</a><a href="second-class.html">2차시 컴퓨터 실습</a><button onclick="print()">활동지 한 장 인쇄</button></nav></header>
+<article><h2>1차시　말을 듣고, 그림으로 확인해요</h2>
+<p>① “네모난 판에 구멍 하나를 뚫어 주세요.” 왼쪽 그림에 내가 떠올린 자리를 표시하세요. ② 선생님이 주문자의 그림을 보여 주면, 오른쪽 빈 판에 그 자리를 옮기세요.</p>
+<div class="cards"><figure data-blank><figcaption>내가 떠올린 판</figcaption></figure><figure data-blank><figcaption>주문자가 원한 판</figcaption></figure></div>
+<p>③ 짝에게 구멍 자리를 말로 부탁하고 서로의 판을 확인하세요. 역할을 바꾸어 한 번 더 해 보세요.</p>
+<label>④ 그림이 있으니 무엇을 알 수 있었나요? <input class="write" aria-label="그림을 보고 알게 된 점"></label></article>
+<article><h2>2차시　짝이 건넨 그림을 보고 표시해요</h2>
+<p>① 선생님이 도면 가의 두 자리를 짚는 모습을 봅니다. ② 부탁하는 사람이 아래에서 한 장을 가리킵니다. 만드는 사람은 건네받은 그림을 보며 첫 판에 두 자리를 표시합니다.</p>
+<div id="cards" class="cards"></div>
+<p>③ 원본과 만든 판의 같은 자리를 하나씩 짚습니다. 역할을 바꾸고 다른 도면으로 한 번 더 합니다.</p>
+<div class="cards"><figure data-grid><figcaption>첫 판 · 고른 도면 ______</figcaption></figure><figure data-grid><figcaption>역할 바꾼 판 · 고른 도면 ______</figcaption></figure></div>
+<p>④ 아래 받침판의 까만 점은 위로 튀어나온 핀입니다. 가·나·다 중 두 핀이 모두 구멍에 들어갈 판을 고르세요. 짝과 한 자리씩 짚어 설명하세요.</p>
+<div class="cards"><figure id="mount"><figcaption>받침판의 핀 두 개</figcaption></figure><label>맞는 판과 그 이유 <input class="write" aria-label="맞는 판과 그 이유"></label></div></article>
+<p class="screen-only">화면에서 구멍을 표시할 때는 위의 컴퓨터 활동을 여세요.</p>
+</main><script src="intro-plates.js"></script><script>
+for(const f of document.querySelectorAll('[data-blank],[data-grid]'))f.insertAdjacentHTML('afterbegin',IntroPlates.svg([],f.hasAttribute('data-grid')));
+document.getElementById('cards').innerHTML=IntroPlates.cards.map(c=>'<figure>'+IntroPlates.svg(c.holes,true)+'<figcaption>도면 '+c.name+'</figcaption></figure>').join('');
+document.getElementById('mount').insertAdjacentHTML('afterbegin',IntroPlates.svg([],true,true));
+</script></body></html>
