@@ -3951,6 +3951,7 @@ renderHub();
 <!-- 옛 「도면 양식·척도 마스터」의 슬라이드 22장 — 덱 앞쪽에 붙는다 -->
 <script src="intro-plates.js"></script><script src="lesson-form.js"></script>
 <script src="basic-drawings.js"></script><script src="basic-lessons.js"></script><script src="basic-board.js"></script>
+<script src="slide-materials.js"></script>
 <script>
 document.write('<script src="'+(location.protocol==='file:'?'../links/board-pro.js':'https://hongyul67-cpu.github.io/links/board-pro.js')+'"><\/script>');
 </script>
@@ -3960,7 +3961,8 @@ document.write('<script src="'+(location.protocol==='file:'?'../links/board-pro.
     if(n && window.LESSON) n.textContent = window.LESSON.length;
     const params = new URLSearchParams(location.search), exam = params.get('assessment');
     const topic = exam || params.get('lesson');
-    if(topic && window.LESSON.some(s=>s.activity===topic)) openBoard(topic, Boolean(exam));
+    if(params.has('bp-sheet') || params.has('bp-slide')) openBoard();
+    else if(topic && window.LESSON.some(s=>s.activity===topic)) openBoard(topic, Boolean(exam));
   }catch(e){} })();
 </script>
 
