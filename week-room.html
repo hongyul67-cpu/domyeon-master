@@ -1,10 +1,19 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>기초 제도 주차 수업</title><link rel="stylesheet" href="intro-week.css"><style>
 main{max-width:1020px}.hd-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}figure{margin:0;max-width:100%}figure svg{display:block;width:100%;height:auto;max-height:370px}table{border-collapse:collapse}td,th{padding:.35em;border:1px solid #a7b6ad}button,textarea{font:inherit}button{margin:.25rem}.steps{display:grid;grid-template-columns:5em 1fr;gap:.4rem 1rem}.steps dt{font-weight:700}.steps dd{margin:0}label{display:block;font-weight:700}textarea{width:100%;min-height:4em}nav a{display:inline-block;margin:.4em}.write{height:1.6em;border-bottom:1px solid #456}section+section{margin-top:1.3rem}.paper-mode .screen{display:none}#paper{display:none}.paper-mode #paper{display:block}
+@media screen and (max-width:980px){
+  main{overflow-wrap:anywhere}
+  .hd-two{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+  .hd-two>*,.steps dd,.hd-ref figure{min-width:0;max-width:100%}
+  .hd-ref table{max-width:100%;width:100%;table-layout:fixed}
+  .hd-ref :is(td,th){overflow-wrap:anywhere;word-break:normal;padding:.3em}
+  .hd-ref figure svg{max-width:100%;height:auto}
+  @media(max-width:480px){.hd-ref :is(td,th){font-size:15px}.steps{grid-template-columns:minmax(0,1fr);gap:.35rem}.steps dt:not(:first-child){margin-top:.65rem}}
+}
 @page{size:A4;margin:10mm}@media print{.screen,.no-print{display:none!important}#paper{display:block!important;color:#14231a}main{width:auto;margin:0;padding:0}#paper header,#paper section{border:0;margin:0;padding:0}#paper{font:10pt/1.25 'Malgun Gothic',sans-serif}#paper h1{font-size:16pt}#paper h2{font-size:12pt;margin:.6em 0 .3em}#paper figure svg{max-height:52mm}#paper td,#paper th{padding:1mm}#paper .hd-two{display:flex}#paper .hd-two>*{flex:1;min-width:0}#paper .write{height:7mm}#paper p{margin:.5em 0}}
 </style></head><body><main>
-<div class="screen"><header><small id="week"></small><h1 id="title"></h1><p id="case"></p><nav><a href="#guide">교사 진행표</a> <a href="#lesson">1교시 설명</a> <a href="#practice">2교시 짝 실습</a> <a id="paper-link">같은 사례 활동지</a></nav></header>
-<details id="guide" open><summary>두 교시 진행표</summary><dl class="steps">
+<div class="screen"><header><small id="week"></small><h1 id="title"></h1><p id="case"></p><nav><a href="#lesson">1교시 설명</a> <a href="#practice">2교시 짝 실습</a> <a id="paper-link">같은 사례 활동지</a> <a href="#guide">교사 진행표</a></nav></header>
+<details id="guide"><summary>두 교시 진행표</summary><dl class="steps">
 <dt>1교시 5분</dt><dd id="opening"></dd><dt>15분</dt><dd>기존 설명 슬라이드를 열고 학생이 짚은 선·숫자와 비교한다.</dd><dt>15분</dt><dd>아래 수업 도면으로 돌아와 ‘같이 복습하자’를 누른다. 두 사람이 손가락으로 근거를 한 곳씩 짚는다.</dd><dt>15분</dt><dd>그림을 보지 않은 짝에게 전달할 말 한 문장을 만들고 바꾸어 읽는다.</dd>
 <dt>2교시 10분</dt><dd id="guide-demo"></dd><dt>15분</dt><dd>첫 주문에서 출고자가 지시를 고르면 검토자가 도면의 근거를 짚고 입력한다.</dd><dt>15분</dt><dd>역할을 바꾸고 두 번째 주문을 처리한다. 서로 다르게 읽은 곳을 다시 짚는다.</dd><dt>10분</dt><dd>별도 형성평가에서 새 문제를 풀고 다음 수업으로 넘어간다.</dd></dl></details>
 <article id="lesson"><h2>1교시 · 도면 함께 읽기</h2><p id="question"></p><p><a id="existing" target="_blank" rel="noopener">기존 설명 슬라이드 열기</a></p><div id="source"></div>

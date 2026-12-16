@@ -16,7 +16,20 @@
   document.title = mainTitle + ' · 기초 제도';
   text('title', unit.title); text('week','기초 제도 · '+week+'주 · '+(week*2-1)+'·'+week*2+'차시');
   text('case',unit.case); text('opening',unit.first); text('question',unit.first);
-  text('guide-demo', model.p); text('demo-text', model.p); text('oral',unit.first); text('reason',unit.orders[0][3]);
+  text('guide-demo', model.p); text('demo-text', model.p); text('oral',unit.first);
+  const reviewReasons = {"6": "외형의 가로 90, 세로 50과 구멍 중심의 왼면 기준 30, 아랫면 기준 20, 지름 Ø10입니다. 복사 비율이 달라져도 가공할 실제 크기는 적힌 치수로 읽습니다.",
+    "7": "보이는 윗모서리는 왼쪽 끝에서 오른쪽 끝까지 이어집니다. A 구간에서는 뒤쪽 홈의 숨은선과 겹치므로 보이는 외형선인 굵은 실선을 남깁니다.",
+    "8": "두 치수 모두 왼면에서 구멍 중심까지 24 mm를 재고 있습니다. 치수 보조선의 시작과 끝이 같으므로 한 곳만 남깁니다.",
+    "9": "바깥쪽 ①은 수나사 산봉우리가 만드는 바깥지름의 굵은 실선입니다. 그 안쪽 ②는 골지름을 나타내는 가는 실선입니다.",
+    "10": "㉠ 평행 키입니다. 축의 키홈과 기어 보스의 키홈 사이에 걸쳐 회전력을 전달하므로 축이 돌 때 기어가 따라 돕니다.",
+    "11": "○ 표시가 있는 두 외접 기어의 맞물림에서 회전 방향이 바뀝니다. 배치 가에서는 A와 B 사이 한 곳입니다. 같은 축의 두 기어 사이는 방향이 그대로입니다.",
+    "12": "출력축 B의 기어와 롤러는 같은 축에 있어 같은 방향으로 돕니다. B가 반시계로 돌면 롤러도 반시계로 돌아 벨트 윗면은 왼쪽으로 갑니다.",
+    "13": "예를 들어 ①에서 지수와 하은 모두 70 × 40 mm라고 읽었습니다. 평면도에서 가장 바깥쪽 가로 치수 70과 세로 치수 40을 확인합니다.",
+    "14": "도면의 2×Ø7과 비교합니다. 2는 개수이고 Ø7은 지름 7 mm입니다. 두 구멍의 지름을 더해 한 구멍의 지름으로 쓰지 않습니다.",
+    "15": "주문서와 표제란 모두 도번 GP-60이고 개정도 B로 같습니다. 도번만 같고 개정이 다를 수 있으므로 두 항목 모두 비교합니다.",
+    "16": "같은 자리를 특정하기 어렵습니다. 왼면에서 20 mm, 아랫면에서 12 mm 떨어진 곳에 중심이 있습니다. Ø8은 지름이고 관통 지시도 함께 전합니다.",
+    "17": "도번이 GP-60에서 BP-45로 바뀌었습니다. 표제란의 개정은 B에서 C, 척도는 1:2에서 1:1로 달라졌으므로 새 부품의 도면에서 치수를 다시 읽습니다."};
+  text('reason',reviewReasons[week]);
   const modelBox = document.createElement('template'); modelBox.innerHTML = model.html;
   const ref = modelBox.content.querySelector('.hd-ref'), example = modelBox.content.querySelector('.hd-ex');
   get('source').append(ref.cloneNode(true));
@@ -29,6 +42,8 @@
   else link('next','index.html','학기 마무리 · 과목 홈으로');
   get('review').onclick=()=>{get('review-box').hidden=false;};
   get('explain').onclick=()=>{get('reason').hidden=false;};
+  const openGuide=()=>{get('guide').open=true;};
+  document.querySelector('a[href="#guide"]').addEventListener('click', openGuide);
   let round=0;
   const notes=[];
   function showOrder(){
@@ -74,5 +89,5 @@
   if(params.get('mode')==='assessment'){
     ['guide','lesson','practice'].forEach(id=>{get(id).hidden=true;});
     get('exam').hidden=false; document.querySelector('header nav').hidden=true; get('exam').scrollIntoView();
-  } else if(location.hash) document.querySelector(location.hash==='#practice'?'#practice':'#lesson').scrollIntoView();
+  } else if(location.hash==='#guide'){openGuide();get('guide').scrollIntoView();} else if(location.hash) document.querySelector(location.hash==='#practice'?'#practice':'#lesson').scrollIntoView();
 })();
