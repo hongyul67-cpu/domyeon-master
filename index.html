@@ -537,7 +537,7 @@ a.btn{display:inline-block;box-sizing:border-box;max-width:100%;line-height:1.48
       </div>
       <div id="a2-m2-done" class="mission-intro hidden">
         <div class="robot-wrap" id="a2-m2-done-robot"></div>
-        <div class="bignote">✅ 미션 2 완료! 부품을 정확히 감별했어요.</div>
+        <div class="bignote">부품 감별 결과</div>
         <div id="rk-a2m2" style="margin:10px 0"></div>
         <div class="nextrow" style="justify-content:center;">
           <button class="btn" id="a2-m2-collect" onclick="a2.submitM2Result()" style="display:none;">🧑‍🏫 선생님께 결과 제출</button>
@@ -569,7 +569,7 @@ a.btn{display:inline-block;box-sizing:border-box;max-width:100%;line-height:1.48
       </div>
       <div id="a2-m3-done" class="mission-intro hidden">
         <div class="robot-wrap" id="a2-m3-done-robot"></div>
-        <div class="bignote">✅ 미션 3 완료! 고장 진단 실력이 늘었어요.</div>
+        <div class="bignote">고장 진단 결과</div>
         <div id="rk-a2m3" style="margin:10px 0"></div>
         <div class="nextrow" style="justify-content:center;">
           <button class="btn" id="a2-m3-collect" onclick="a2.submitM3Result()" style="display:none;">🧑‍🏫 선생님께 결과 제출</button>
@@ -605,7 +605,7 @@ a.btn{display:inline-block;box-sizing:border-box;max-width:100%;line-height:1.48
 
       <div id="a2-m4-done" class="mission-intro hidden">
         <div class="robot-wrap" id="a2-m4-done-robot"></div>
-        <div class="bignote">🎉 정비 완료! 로봇이 다시 움직이기 시작했어요.<br>모든 미션을 통과한 최고의 정비사예요!</div>
+        <div class="bignote">종합 정비 결과</div>
         <div id="rk-a2m4" style="margin:10px 0"></div>
         <div class="nextrow" style="justify-content:center;">
           <button class="btn" id="a2-m4-collect" onclick="a2.submitM4Result()" style="display:none;">🧑‍🏫 선생님께 결과 제출</button>
@@ -1938,6 +1938,7 @@ function m2NextStep(){
       document.getElementById('a2-m2-stagebox').classList.add('hidden');
       document.getElementById('a2-m2-done').classList.remove('hidden');
       document.getElementById('a2-m2-done-robot').innerHTML = buildRobot(m2Done, null);
+      document.querySelector('#a2-m2-done .bignote').textContent = '부품 감별 · 정답 ' + m2Score + ' / ' + ROBOT_SLOTS.length + (m2Score === ROBOT_SLOTS.length ? ' · 모두 맞혔어요!' : ' · 부품 이름과 약도를 다시 비교해 보세요.');
       showCollectBtn('a2-m2-collect', true);
       awardRank(m2Score, ROBOT_SLOTS.length, '기계요소 미션2', 'rk-a2m2');
       fxBanner({icon:'🔍', title:'미션 2 완료!', sub:`감별 점수 ${m2Score} / ${ROBOT_SLOTS.length}`, stars:fxStars(ROBOT_SLOTS.length-m2Score), btn:'좋았어! →'});
@@ -2002,6 +2003,7 @@ function m3NextStep(){
       document.getElementById('a2-m3-stagebox').classList.add('hidden');
       document.getElementById('a2-m3-done').classList.remove('hidden');
       document.getElementById('a2-m3-done-robot').innerHTML = buildRobot(m3Done, null);
+      document.querySelector('#a2-m3-done .bignote').textContent = '고장 진단 · 정답 ' + m3Score + ' / ' + ROBOT_SLOTS.length + (m3Score === ROBOT_SLOTS.length ? ' · 모두 맞혔어요!' : ' · 고장 증상과 부품의 역할을 다시 확인해 보세요.');
       showCollectBtn('a2-m3-collect', true);
       awardRank(m3Score, ROBOT_SLOTS.length, '기계요소 미션3', 'rk-a2m3');
       fxBanner({icon:'🩺', title:'미션 3 완료!', sub:`진단 점수 ${m3Score} / ${ROBOT_SLOTS.length}`, stars:fxStars(ROBOT_SLOTS.length-m3Score), btn:'좋았어! →'});
@@ -2081,9 +2083,10 @@ function m4NextStep(){
       document.getElementById('a2-m4-stagebox').classList.add('hidden');
       document.getElementById('a2-m4-done').classList.remove('hidden');
       document.getElementById('a2-m4-done-robot').innerHTML = buildRobot(m4Done, null);
+      document.querySelector('#a2-m4-done .bignote').textContent = '종합 정비 · 정답 ' + m4Score + ' / ' + ROBOT_SLOTS.length*2 + (m4Score === ROBOT_SLOTS.length*2 ? ' · 모두 맞혔어요!' : ' · 틀린 부품의 약도와 고장 원인을 다시 살펴보세요.');
       showCollectBtn('a2-m4-collect', true);
       awardRank(m4Score, ROBOT_SLOTS.length*2, '기계요소 미션4', 'rk-a2m4');
-      fxBanner({icon:'🤖', title:'정비 완료! 최고의 정비사!', sub:`종합 점수 ${m4Score} / ${ROBOT_SLOTS.length*2}`, stars:fxStars(ROBOT_SLOTS.length*2-m4Score), btn:'좋았어! →'});
+      fxBanner({icon:'🤖', title:'종합 정비 결과', sub:`종합 점수 ${m4Score} / ${ROBOT_SLOTS.length*2}`, stars:fxStars(ROBOT_SLOTS.length*2-m4Score), btn:'좋았어! →'});
       Progress.markMode('a2', 3);
       return;
     }
