@@ -278,6 +278,31 @@
   .choice.correct{box-shadow:0 3px 0 #58cc6a}
   .choice.wrong{box-shadow:0 3px 0 #ff8a9a}
 </style>
+<style>
+/* 여러 줄 링크는 실제 글 높이를 확보한다. */
+a.btn{display:inline-block;box-sizing:border-box;max-width:100%;line-height:1.48;white-space:normal;word-break:keep-all;overflow-wrap:anywhere}
+#screen-hub header{display:block;height:auto;min-width:0;margin-block-end:14px}
+#screen-hub header h1{font-size:clamp(1.19rem,5.85vw,1.64rem);line-height:1.42;word-break:keep-all;letter-spacing:-.045em;overflow-wrap:anywhere;margin:6px 0 12px}
+#screen-hub header p,#screen-hub .subtitle{line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;margin:10px 0 14px}
+#screen-hub header nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#screen-hub header nav a{display:grid;place-items:center;text-align:center;font-size:.93rem;font-weight:700;line-height:1.4;min-height:44px;padding:6px 3px;color:#234c96;background:#e8efff;border:1px solid #c8dafa;border-radius:10px;text-decoration:none;word-break:keep-all;overflow-wrap:anywhere}
+#screen-hub .course-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:16px 0 20px}
+#screen-hub .course-link{display:grid;grid-template-columns:minmax(0,1fr) 12px;align-content:center;align-items:center;width:100%;min-width:0;height:auto;min-height:64px;gap:3px 10px;padding:12px 16px;color:#1d3452;background:white;border:1px solid #cedbf2;box-shadow:0 2px 0 #ccdaef;border-radius:14px;text-decoration:none;text-align:left;letter-spacing:-.02em}
+#screen-hub .course-link span{font-weight:750;color:#315abe;font-size:.84rem;line-height:1.4}
+#screen-hub .course-link strong{grid-column:1;font-size:1rem;line-height:1.48;font-weight:700}
+#screen-hub .course-link::after{content:"›";grid-area:1/2/3/3;align-self:center;font-size:1.6rem;color:#315abe}
+#screen-hub header .course-link{background:#f0f5ff;border-color:#a6c3fa}
+#screen-hub .course-link:focus-visible,#screen-hub header nav a:focus-visible{outline:3px solid #345bbb;outline-offset:2px}
+#screen-hub .dept-head,#screen-hub .rank-row{min-width:0;flex-wrap:wrap}
+#screen-hub .dept-title,#screen-hub .rank-info{min-width:0;overflow-wrap:anywhere}
+#screen-hub .dept-stamp{position:static;display:inline-block;transform:none;margin-top:5px}
+@media(max-width:620px){#screen-hub .course-links{grid-template-columns:1fr}#screen-hub .course-link{padding:10px 14px}}
+/* 수업 자료 위로 뜨던 도구는 좁은 화면에서 내용 다음 줄에 둔다. */
+@media screen and (max-width:960px){
+ body>button:is(#fxSnd,#bb-btn,#ck-btn,#rb-btn,.tr-btn,#cm-btn){position:static!important;inset:auto!important;vertical-align:middle;min-height:44px;min-width:44px;max-width:100%;margin:4px 2px!important;transform:none!important}
+}
+@media(max-width:365px){#screen-hub header nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body class="theme-grid">
 <div class="wrap">
@@ -286,19 +311,21 @@
   <div id="screen-hub">
     <div class="top-eyebrow">자동설비 기능사 · 기술자 양성 과정</div>
     <header><h1>🏭 기초 제도 마스터 아카데미</h1>
-    <p><a class="btn secondary" href="first-class.html">처음 배우는 1주차 1차시 · 그림이 있으면 무엇이 달라질까?</a></p>
+    <a class="btn secondary course-link" href="first-class.html"><span>첫 수업 · 1주차 1차시</span><strong>그림이 있으면 무엇이 달라질까?</strong></a>
     <p>첫 주에 그림으로 구멍 자리를 전달한 뒤 같은 고정판의 기호와 선, 보는 방향, 잘린 면을 차례로 읽습니다.</p>
-    <nav aria-label="처음 배우는 제도 수업"><a href="marks-lines.html">기호와 선</a> → <a href="orthographic.html">투상도</a> → <a href="through-section.html">단면도</a> → <a href="title-block.html">표제란</a></nav></header>
+    <nav aria-label="처음 배우는 제도 수업"><a href="marks-lines.html">기호와 선</a> <a href="orthographic.html">투상도</a> <a href="through-section.html">단면도</a> <a href="title-block.html">표제란</a></nav></header>
     <div class="subtitle">도면 양식·척도 · 선 · 치수 · 기계요소 — <b>네 부서</b>를 돌며 자격증을 따고, 최종 종합시험까지 통과해 <b>마스터 기술자</b>가 되어보세요.<br><span style="font-size:.85em;opacity:.8">각 부서는 <b>배우기</b>(정답을 다 보여 줍니다)부터 시작합니다. 종합시험은 언제든 도전할 수 있어요.</span></div>
 
-    <p><a class="btn secondary" href="title-block.html">Ⅱ단원 도면 양식 · 표제란에서 작업 도면 고르기</a></p>
-    <p><a class="btn secondary" href="scale-sheet.html">3~4차시 · 척도와 가공 치수 수업</a></p>
-    <p><a class="btn secondary" href="line-priority.html">5~6차시 · 겹친 선의 우선순위 수업 및 파일 과제</a></p>
-    <p><a class="btn secondary" href="dimension-ends.html">7~8차시 · 치수의 두 끝과 보조기호 읽기</a></p>
-    <p><a class="btn secondary" href="fastener-sketch.html">9~10차시 · 나사·키·핀 약도와 결합 역할</a></p>
-    <p><a class="btn secondary" href="gear-route.html">11~12차시 · 축과 기어의 회전 경로 비교</a></p>
-    <p><a class="btn secondary" href="pair-review.html">13~14차시 · 짝의 도면 해석을 근거로 검토하기</a></p>
-    <p><a class="btn secondary" href="part-directive.html">15~16차시 · 새 부품도의 가공 지시 검토</a></p>
+    <nav class="course-links" aria-label="단원별 수업 열기">
+      <a class="btn secondary course-link" href="title-block.html"><span>Ⅱ단원 도면 양식</span><strong>표제란에서 작업 도면 고르기</strong></a>
+      <a class="btn secondary course-link" href="scale-sheet.html"><span>3~4차시</span><strong>척도와 가공 치수 수업</strong></a>
+      <a class="btn secondary course-link" href="line-priority.html"><span>5~6차시</span><strong>겹친 선의 우선순위 수업 및 파일 과제</strong></a>
+      <a class="btn secondary course-link" href="dimension-ends.html"><span>7~8차시</span><strong>치수의 두 끝과 보조기호 읽기</strong></a>
+      <a class="btn secondary course-link" href="fastener-sketch.html"><span>9~10차시</span><strong>나사·키·핀 약도와 결합 역할</strong></a>
+      <a class="btn secondary course-link" href="gear-route.html"><span>11~12차시</span><strong>축과 기어의 회전 경로 비교</strong></a>
+      <a class="btn secondary course-link" href="pair-review.html"><span>13~14차시</span><strong>짝의 도면 해석을 근거로 검토하기</strong></a>
+      <a class="btn secondary course-link" href="part-directive.html"><span>15~16차시</span><strong>새 부품도의 가공 지시 검토</strong></a>
+    </nav>
     <div class="panel rank-panel">
       <div class="rank-row">
         <div class="rank-emblem" id="hub-rank-emblem">🎓</div>
