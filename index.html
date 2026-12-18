@@ -1850,6 +1850,7 @@ function m1Check(){
       awardRank(m1solved, ELEMENTS.length, '기계요소 미션1', 'rk-a2m1');
       fxBanner({icon:'🔗', title:'부품 창고 정리 완료!', sub:`${ELEMENTS.length}개 부품을 모두 찾았어요`, stars:3, btn:'좋았어! →'});
       setTimeout(()=>{
+        if(!a.div.isConnected) return;
         document.getElementById('a2-m1-story').textContent = '✅ 미션 1 완료! 부품 창고 정리를 모두 마쳤어요.';
       }, 300);
     }
@@ -1858,6 +1859,7 @@ function m1Check(){
     fb.className='feedback show bad';
     fb.textContent = `짝이 아니에요. 다시 비교해보세요.`;
     setTimeout(()=>{
+      if(!a.div.isConnected || !b.div.isConnected) return;
       a.div.classList.remove('selected','wrongflash'); b.div.classList.remove('selected','wrongflash');
       m1selLeft=null; m1selRight=null; m1lock=false;
     }, 700);
@@ -2503,13 +2505,14 @@ function m3Check(){
     if(m3solved===TYPE_KEYS.length){
       Progress.markMode('a3', 2);
       a3Last={correct:m3solved, total:TYPE_KEYS.length};
-      setTimeout(()=> showResult(`짝 맞추기 완료! 6개 선의 종류를 모두 맞췄어요. 🎉`, ()=>{m3Init(); showScreen('a3-screen-m3');}), 500);
+      setTimeout(()=> a.div.isConnected && !document.getElementById('a3-screen-m3').classList.contains('hidden') && showResult(`짝 맞추기 완료! 6개 선의 종류를 모두 맞췄어요. 🎉`, ()=>{m3Init(); showScreen('a3-screen-m3');}), 500);
     }
   } else {
     a.div.classList.add('wrongflash'); b.div.classList.add('wrongflash'); fxWrong(b.div);
     fb.className='feedback show bad';
     fb.textContent = `짝이 아니에요. 선의 굵기와 점선 모양을 다시 비교해보세요.`;
     setTimeout(()=>{
+      if(!a.div.isConnected || !b.div.isConnected) return;
       a.div.classList.remove('selected','wrongflash'); b.div.classList.remove('selected','wrongflash');
       m3selLeft=null; m3selRight=null; m3lock=false;
     }, 700);
@@ -2876,7 +2879,7 @@ function drawSheet(g,w,h,opt){
   const pw=p.b*k, ph=p.a*k, x0=(w-pw)/2, y0=(h-ph)/2;
   const L=20*k, M=10*k;
   const col=function(key){ return hi ? (key===hi?"#e0473c":"#a7b6c4") : "#1c3247"; };
-  const lw =function(key){ return hi&&key===hi?2.6:1.4; };
+  const lw =function(key){ return hi && key===hi?2.6:1.4; };
   g.fillStyle="#ffffff"; g.fillRect(x0,y0,pw,ph);
   rect(g,x0,y0,pw,ph,"#8a99a8",1);
   if(on.has("frame")){
