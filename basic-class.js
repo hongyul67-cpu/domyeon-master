@@ -52,6 +52,13 @@
     '<div id="steps" class="steps"></div><figure id="example"></figure><p id="explain"></p>'+glossary()+'<p><a href="'+refUrl+'" target="_blank" rel="noopener">기존 설명 자료 · '+ref[0]+'</a></p></article>'+
     '<article id="practice"><h2>2교시 · 도면을 골라 짝에게 건네기</h2>'+demonstration()+'<p>'+unit.pair+'</p><p id="order"></p><div id="source"></div><div id="choices" class="cards"></div><p id="reply" role="status"></p><div id="reason" hidden><h3 id="reason-title"></h3><div id="reasons" class="steps"></div></div><p id="result" role="status"></p><button id="advance" hidden>역할 바꾸고 다음 주문</button><div id="done" hidden><a href="index.html?assessment='+topic+'" target="_blank" rel="noopener">단원 형성평가 · 새 고정판 읽기</a><p>두 사람 모두 주문을 건넸습니다. 다른 후보 도면이 맞도록 주문 한 가지를 바꾸고 서로 확인하세요.</p><a href="'+nextLink[0]+'">다음 수업 · '+nextLink[1]+'</a></div></article>'+
     '<nav><a href="second-class.html">첫 주 짝 실습</a><a href="'+nextLink[0]+'">다음 수업 · '+nextLink[1]+'</a></nav>';
+  const gameUnit={marks:['forge/drafting/lines','선 읽기'],views:['forge/projection/views','제3각법'],section:['forge/projection/cut','단면도']}[topic];
+  if(gameUnit){
+    const game=document.createElement('a');
+    game.href='https://hongyul67-cpu.github.io/links-master/arcade/#'+gameUnit[0];
+    game.target='_blank';game.rel='noopener noreferrer';game.textContent='공장섬 · '+gameUnit[1]+' 게임 ↗';
+    get('lesson').querySelector('nav').append(game);
+  }
   function showSlide(index){
     const [title,type,body]=unit.slides[index];
     get('example').innerHTML=figure(type,parts[0])+'<figcaption>'+title+'</figcaption>';get('explain').textContent=body;
