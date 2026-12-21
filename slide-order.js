@@ -122,7 +122,13 @@
       a.dataset.id = id;
       a.title = window.DraftingSlideTitles?.[id] || label;
       links.push(a);
-      item.append(a);
+      const game=document.createElement('a');
+      let numberId=17;
+      for(const c of '/domyeon-master/index.html?bp-slide='+id)numberId=(Math.imul(numberId,31)+c.charCodeAt(0))>>>0;
+      const url=new URL('/links-master/arcade/#solo/drafting/field/s'+numberId.toString(36),location.origin);
+      game.href=carry(url);game.className='game';game.textContent='🎮 게임';game.target='_blank';game.rel='noopener noreferrer';
+      game.setAttribute('aria-label',label+' 게임');
+      item.append(a,game);
       list.append(item);
     });
     box.append(h,list);

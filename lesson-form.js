@@ -106,7 +106,7 @@ sizeTable: function () {
 
 /* 윤곽선 — 왼쪽 20, 나머지 10 */
 frame: function () { return '' +
-'<svg viewBox="0 0 620 250" style="max-height:32vh">' +
+'<svg viewBox="0 0 620 265" style="max-height:32vh">' +
 ' <rect x="70" y="25" width="480" height="200" fill="#ffffff" stroke="#5f667a" stroke-width="1.5" stroke-dasharray="6 4"/>' +
 ' <text x="310" y="18" text-anchor="middle" fill="#4b5263" font-size="13">재단된 용지의 가장자리</text>' +
 ' <rect x="130" y="45" width="400" height="160" fill="none" stroke="#2f6fd0" stroke-width="4"/>' +

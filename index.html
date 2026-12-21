@@ -3851,10 +3851,10 @@ function lmDimFig(){
 }
 function lmSymFig(){
   const S=[['Ø','지름'],['R','반지름'],['□','정사각형'],['t','두께'],['C','모따기'],['M','미터나사']];
-  return `<svg viewBox="0 0 210 120" xmlns="http://www.w3.org/2000/svg">`+
-    S.map((s,i)=>{const x=35+(i%3)*70, y=40+Math.floor(i/3)*56;
-      return `<text x="${x}" y="${y}" text-anchor="middle" fill="var(--accent)" font-size="26" font-weight="800" font-family="inherit">${s[0]}</text>
-              <text class="lbl" x="${x}" y="${y+16}" text-anchor="middle" font-size="11">${s[1]}</text>`;}).join('')+`</svg>`;
+  return `<svg viewBox="0 0 240 155" xmlns="http://www.w3.org/2000/svg">`+
+    S.map((s,i)=>{const x=40+(i%3)*80, y=34+Math.floor(i/3)*76;
+      return `<text x="${x}" y="${y}" text-anchor="middle" fill="var(--accent)" font-size="24" font-weight="800" font-family="inherit">${s[0]}</text>
+              <text class="lbl" x="${x}" y="${y+25}" text-anchor="middle" font-size="11">${s[1]}</text>`;}).join('')+`</svg>`;
 }
 function lmElemFig(){
   return `<svg viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg">
@@ -3987,14 +3987,14 @@ function openBoard(lessonTopic, assessmentOnly){
     menu: menu,
     fig: s => (s.fig && LF[s.fig]) ? LF[s.fig]() : ''
   });
-  if (fromOrder && !document.getElementById('drafting-order-back')) {
-    const back = document.createElement('a');
-    back.id = 'drafting-order-back'; back.textContent = '수업 목차';
+  if (fromOrder) {
+    const orderHead = document.getElementById('bp-order-head');
+    // 아래 조작 막대에 중복 버튼을 추가하면 좁은 화면에서 다음 장을 가린다.
     const orderURL = new URL('slide-order.html',location.href);
     if (new URLSearchParams(location.search).has('bp-sheet')) orderURL.searchParams.set('mode','sheet');
-    back.href = window.WorksheetSubmit?.carry(orderURL) || orderURL.href;
-    back.style.cssText = 'color:#fff;background:#274959;padding:5px 9px;border-radius:4px;font:600 14px/1.4 sans-serif;text-decoration:none;white-space:nowrap';
-    document.getElementById('bp-bar').prepend(back);
+    const href = window.WorksheetSubmit?.carry(orderURL) || orderURL.href;
+    if (orderHead) orderHead.onclick = () => location.assign(href);
+
   }
   if(assessmentOnly && linkedDeck.length){
     const title = linkedDeck[0].u+' · 형성평가';
@@ -4012,9 +4012,9 @@ renderHub();
      저장소에 사본을 두지 않는다. 화면을 고쳐야 하면 links 저장소에서 고친다. -->
 <script src="lesson.js"></script>
 <!-- 옛 「도면 양식·척도 마스터」의 슬라이드 22장 — 덱 앞쪽에 붙는다 -->
-<script src="intro-plates.js"></script><script src="lesson-form.js"></script>
+<script src="intro-plates.js"></script><script src="lesson-form.js?v=1221g"></script>
 <script src="basic-drawings.js"></script><script src="basic-lessons.js"></script><script src="basic-board.js"></script>
-<script src="slide-materials.js"></script><script src="slide-order.js"></script>
+<script src="slide-materials.js"></script><script src="slide-order.js?v=1221g"></script>
 <script>
 document.write('<script src="'+(location.protocol==='file:'?'../links/board-pro.js':'https://hongyul67-cpu.github.io/links/board-pro.js')+'"><\/script>');
 </script>
