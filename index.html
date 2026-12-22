@@ -66,6 +66,7 @@
   @media (max-width:560px){ .choice-btn{padding:16px;min-height:60px;font-size:1rem;} .btn{min-height:56px;} }
   /* 선 클릭 모드: 넓은 투명 터치 영역 + 선택 강조 */
   .clickable-stage{touch-action:manipulation;}
+  #a3-nearby[hidden]{display:none!important}
   .hitline{fill:none;stroke:transparent;stroke-width:26;cursor:pointer;pointer-events:stroke;}
   .ln.sel-line{stroke:var(--accent) !important;stroke-width:5 !important;filter:drop-shadow(0 0 6px var(--accent));}
   .feedback{margin-top:14px;padding:14px 16px;border-radius:10px;background:rgba(43,47,58,0.06);border-left:4px solid var(--accent);font-size:0.95rem;line-height:1.5;display:none;}
@@ -700,6 +701,7 @@ body.inWorkshop :is(#bb-btn,#rb-btn,#ck-btn,#trail-home,#cm-btn,.tr-btn){display
       <div id="a3-m2-ref"></div>
       <div class="prompt" id="a3-m2-prompt">이 도면에는 잘못 그려진 선이 하나 있어요. 클릭해서 찾아보세요.</div>
       <div id="a3-m2-stage" class="clickable-stage"></div>
+      <button id="a3-nearby" class="btn secondary" type="button" hidden></button>
       <div class="hint">힌트: 선의 굵기와 점선 모양을 다른 선들과 비교해보세요. 위 3D 그림도 참고하세요.</div>
       <div class="feedback" id="a3-m2-feedback"></div>
       <div class="nextrow"><button class="btn" id="a3-m2-submit" onclick="a3.m2Submit()" disabled>제출</button><button class="btn secondary" id="a3-m2-next" onclick="a3.m2Next()" disabled>다음 문제 →</button></div>
@@ -1040,7 +1042,18 @@ function rankReset(){
   if(confirm('계급과 RP를 모두 초기화할까요?')){ Rank.reset(); paintRank(); }
 }
 const APP_IDS = ['app1','app2','app3','app4'];
-const academyMode = new URLSearchParams(location.search).get('academy');
+// 기존 15개 실습 주소는 사라진 부서 카드 없이 같은 훈련을 직접 연다.
+const trainingUrl=new URL(location.href);
+const oldPlay=trainingUrl.searchParams.get('hubPlay');
+const practiceId=oldPlay||trainingUrl.searchParams.get('practice');
+const practiceNo=/^p(?:[1-9]|1[0-5])$/.test(practiceId)?Number(practiceId.slice(1)):0;
+const practiceApp=practiceNo?(practiceNo<=3?'app4':practiceNo<=7?'app3':practiceNo<=11?'app1':'app2'):'';
+const academyMode=practiceApp||trainingUrl.searchParams.get('academy');
+if(practiceNo&&oldPlay){
+  trainingUrl.searchParams.delete('hubPlay');
+  trainingUrl.searchParams.set('practice',practiceId);
+  history.replaceState(null,'',trainingUrl.href);
+}
 function academyRoute(){
  const url=new URL('https://hongyul67-cpu.github.io/links-master/arcade/?v=ee209b4#solo/drafting/field');
  const q=new URLSearchParams(location.search);
@@ -2367,6 +2380,19 @@ function m2Render(){
   errEl.classList.remove(`ln-${q.correct}`);
   errEl.classList.add(`ln-${q.shownAs}`);
   addHitLayer(stage);
+  const swap=document.getElementById('a3-nearby');
+  swap.hidden=true;swap.onclick=null;
+  // 터치 영역이 겹치면 가장 가까운 실제 선을 우선하고 교점에서는 학생이 바꿀 수 있게 한다.
+  let nearby=[],at=0;
+  const select=id=>{
+    if(m2answered)return;
+    if(m2Sel)document.getElementById(m2Sel)?.classList.remove('sel-line');
+    m2Sel=id;document.getElementById(id)?.classList.add('sel-line');
+    document.getElementById('a3-m2-submit').disabled=false;
+    swap.hidden=nearby.length<2;
+    if(!swap.hidden)swap.textContent='겹친 선 바꾸기　'+(at+1)+' / '+nearby.length;
+  };
+  swap.onclick=()=>{if(nearby.length>1){at=(at+1)%nearby.length;select(nearby[at])}};
   if(m2handler) stage.removeEventListener('click', m2handler);
   m2handler = (e)=>{
     if(m2answered) return;
@@ -2375,10 +2401,24 @@ function m2Render(){
     if(t.getAttribute && t.getAttribute('data-hit')) id = t.getAttribute('data-hit');
     else if(t.classList && t.classList.contains('ln')) id = t.id;
     if(!id) return;
-    if(m2Sel){ const prev = document.getElementById(m2Sel); if(prev) prev.classList.remove('sel-line'); }
-    m2Sel = id;
-    const cur = document.getElementById(id); if(cur) cur.classList.add('sel-line');
-    document.getElementById('a3-m2-submit').disabled = false;
+    const svg=stage.querySelector('svg'),matrix=svg.getScreenCTM();
+    nearby=[id];at=0;
+    if(matrix&&typeof t.isPointInStroke==='function'){
+      const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());
+      const candidates=[...svg.querySelectorAll('.hitline')].filter(line=>line.isPointInStroke(p));
+      if(candidates.length>1){
+        const distance=line=>{
+          let best=Infinity,len=line.getTotalLength();
+          for(let i=0,n=Math.ceil(len);i<=n;i++){
+            const a=line.getPointAtLength(i);
+            best=Math.min(best,(a.x-p.x)**2+(a.y-p.y)**2);
+          }
+          return best
+        };
+        nearby=candidates.map(c=>[distance(c),c.dataset.hit]).sort((a,b)=>a[0]-b[0]).map(row=>row[1]);
+      }
+    }
+    select(nearby[0]);
   };
   stage.addEventListener('click', m2handler);
 }
@@ -2400,6 +2440,7 @@ function addHitLayer(stage){
 }
 function m2Submit(){
   if(m2answered || !m2Sel) return;
+  document.getElementById('a3-nearby').hidden=true;
   const q = M2_Q[m2i];
   const fb = document.getElementById('a3-m2-feedback');
   const errEl = el('a3m2', q.errorId);
@@ -3998,6 +4039,10 @@ renderHub();
 document.getElementById('academy-play').href=academyRoute();
 if([...APP_IDS,'final'].includes(academyMode)){
  if(academyMode==='final')openFinal();else openApp(academyMode);
+ if(practiceApp==='app4')a4.goQuiz(['paper','scale','form'][practiceNo-1]);
+ if(practiceApp==='app3')a3.goMode(practiceNo-3);
+ if(practiceApp==='app1')a1.goMode(practiceNo-7);
+ if(practiceApp==='app2')a2.goMode(practiceNo-11);
  document.body.classList.add('inWorkshop');
  document.querySelectorAll('button[onclick="showHub()"]').forEach(b=>b.textContent='‹ 제도 게임으로');
 }
